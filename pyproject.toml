@@ -1,0 +1,10 @@
+[project]
+name = "life-story-agent"
+version = "0.1.0"
+description = "An AI interviewer that turns a family's memories into a fact-checked biography"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.109.1",
+    "pydantic>=2.11.10",
+    "python-dotenv>=1.1.1",
+]
