@@ -27,6 +27,7 @@ def call_llm(messages, tools=None):
     response = CLIENT.chat.completions.create(
         model=MODEL,
         messages = messages,
+        reasoning_effort = "none",
         tools = tools
     )
     latency = time.perf_counter() - start
