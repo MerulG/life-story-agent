@@ -4,12 +4,12 @@ from typing import List
 from pydantic import BaseModel, Field
 import llm
 
-facts_path = Path(__file__).parent/"facts.json"
+facts_path = Path(__file__).parent/"sample_facts_large.json"
 
 class Sentence(BaseModel):
     """a single sentence in the draft biography"""
     text:str = Field(description="text for the sentence")
-    fact_ids:List[str] = Field(description="id of the fact for this sentence",min_length=1)
+    fact_ids:List[str] = Field(description="ids of the facts for this sentence",min_length=1)
 
 class Draft(BaseModel):
     """a draft of the biography"""
@@ -37,20 +37,67 @@ Stay under {limit} words.
 Warm, simple, past tense.
 """
 
-def write_draft(facts,word_limit):
-    formatted_facts = format_facts(facts)
-    draft_prompt = SYSTEM_PROMPT.format(limit=word_limit)
-    messages = [
-        {"role":"system","content":draft_prompt},
-        {"role": "user", "content": formatted_facts}
-    ]
+def write_draft(messages):
     response = llm.call_llm(messages=messages,llm_format=Draft)
     draft = response.choices[0].message.parsed
     if draft is None:
         raise ValueError('draft creation failed')
     return draft
 
+def count_words(draft):
+    num_words=0
+    for sentence in draft.sentences:
+        num_words+= len(sentence.text.split())
+    return num_words
+
+def check_draft(draft, facts, word_limit):
+    problems=[]
+    valid_ids = [fact["id"] for fact in facts]
+    sentence_num=1
+    for sentence in draft.sentences:
+        for fact_id in sentence.fact_ids:
+            if fact_id not in valid_ids:
+                problems.append(f"Unknown fact ID:{fact_id} in sentence {sentence_num}")
+        sentence_num+=1
+
+    num_words = count_words(draft)
+    print(f"[LOG] draft word count: {num_words}")
+    if num_words > word_limit:
+        problems.append(f"The draft has {num_words} words, but the word limit is {word_limit}")
+
+    return problems
+
+def write_biography(facts, word_limit, max_attempt=3):
+    formatted_facts = format_facts(facts)
+    draft_prompt = SYSTEM_PROMPT.format(limit=word_limit)
+    messages = [
+        {"role": "system", "content": draft_prompt},
+        {"role": "user", "content": formatted_facts}
+    ]
+    print("[LOG] attempt:1")
+    draft = write_draft(messages)
+    messages.append({"role":"assistant","content":draft.model_dump_json()})
+    problems = check_draft(draft,facts,word_limit)
+    step = 0
+    while len(problems) > 0 and step<max_attempt:
+        print(f"[LOG] attempt:{step+2}")
+        step+=1
+        string_problems = "\n".join(problems)
+        messages.append(({"role": "user", "content": "Rewrite the whole draft to fix these. If it's too long, "
+                                                     "drop the least important details. Issues: "+string_problems}))
+        draft = write_draft(messages)
+        messages.append({"role": "assistant", "content": draft.model_dump_json()})
+        problems = check_draft(draft, facts, word_limit)
+
+    if len(problems) > 0:
+        string_problems = "\n".join(problems)
+        raise ValueError(f"Could not create draft without problems: {string_problems}")
+    biography = draft
+    return biography
 
 if __name__ == "__main__":
-    new_facts = load_facts(facts_path)
-    print(write_draft(new_facts,500))
+    facts = load_facts(facts_path)
+    print("50 word limit:")
+    print(write_biography(facts, 50))
+    print("500 word limit:")
+    print(write_biography(facts, 500))
