@@ -22,18 +22,18 @@ else:
     raise ValueError(f"Unknown provider: '{LLM_PROVIDER}', please use 'openai' or 'ollama'")
 
 
-def call_llm(messages, tools=None, llm_format=None):
+def call_llm(messages, chosen_model=MODEL, tools=None, llm_format=None):
     start = time.perf_counter()
     if llm_format is None:
         response = CLIENT.chat.completions.create(
-            model=MODEL,
+            model=chosen_model,
             messages = messages,
             reasoning_effort = "none",
             tools = tools,
         )
     else:
         response = CLIENT.chat.completions.parse(
-            model=MODEL,
+            model=chosen_model,
             messages=messages,
             reasoning_effort="none",
             response_format=llm_format
