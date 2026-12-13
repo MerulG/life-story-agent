@@ -1,7 +1,9 @@
+import asyncio
+import time
 from typing import Literal
 
 from pydantic import BaseModel, Field
-from biography import format_facts, Sentence, load_facts
+from biography import format_facts, Sentence, load_facts, Draft, write_biography
 from llm import call_llm
 from pathlib import Path
 
@@ -45,13 +47,54 @@ def draft_passed(sentence_verdicts):
             return False
     return True
 
+MAX_CONCURRENT = 5
+
+async def check_sentence_async(semaphore,sentence,facts):
+    async with semaphore:
+        sentence_verdict = await asyncio.to_thread(check_sentence,sentence,facts)
+    return sentence_verdict
+
+async def check_draft_async(draft, facts):
+    semaphore = asyncio.Semaphore(MAX_CONCURRENT)
+    tasks=[]
+    for sentence in draft.sentences:
+        tasks.append(check_sentence_async(semaphore,sentence,facts))
+    async_tasks = await asyncio.gather(*tasks)
+    return async_tasks
+
+def check_biography(draft, facts):
+    checked_verdicts = asyncio.run(check_draft_async(draft, facts))
+    passed = draft_passed(checked_verdicts)
+    return passed, checked_verdicts
+
+
 
 if __name__ == "__main__":
     test_facts = load_facts(facts_path)
-    good = Sentence(text="She worked as a nurse for over thirty years.", fact_ids=["F9"])
-    bad = Sentence(text="She cared for children for over thirty years.", fact_ids=["F9", "F10"])
-    good_check = check_sentence(good, test_facts)
-    bad_check = check_sentence(bad, test_facts)
-    print(good_check)
-    print(bad_check)
-    print(draft_passed([good_check,bad_check]))
+    draft = write_biography(test_facts, 500)
+
+    fake_award = Sentence(
+        text="In 1985 she received a national award for her work with sick children.",
+        fact_ids=["F9", "F10"])
+
+    fake_detail = Sentence(
+        text="She grew prize-winning roses that won the village show three years running.",
+        fact_ids=["F17"])
+
+    fake_number = Sentence(
+        text="Eleanor and Thomas had three children together.",
+        fact_ids=["F14"])
+
+    draft.sentences.insert(2, fake_award)
+    draft.sentences.insert(8, fake_detail)
+    draft.sentences.insert(10, fake_number)
+    start = time.perf_counter()
+    passed, verdicts = check_biography(draft, test_facts)
+    time_taken = time.perf_counter() - start
+    for sentence,verdict in zip(draft.sentences,verdicts):
+        if verdict is None:
+            print(f"[ERROR] verdict is none: {sentence.text}")
+            continue
+        print(f"sentence: {sentence.text}, supported?: {verdict.verdict}, reason:{verdict.reason}")
+
+    print(f"\n passed?: {passed}")
