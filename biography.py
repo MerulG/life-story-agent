@@ -34,6 +34,8 @@ write it as a short flowing story, open with their full name, combine related fa
 Use only the facts given. Never add details, even small ones.
 Every sentence lists the fact IDs it used.
 Stay under {limit} words.
+if the limit is less than 50 words, that's about 3 sentences.
+the text must not contain fact IDs, because they go only in fact_ids
 Warm, simple, past tense.
 """
 
@@ -69,7 +71,7 @@ def check_draft(draft, facts, word_limit):
 
 def write_biography(facts, word_limit, max_attempt=3):
     formatted_facts = format_facts(facts)
-    draft_prompt = SYSTEM_PROMPT.format(limit=word_limit)
+    draft_prompt = SYSTEM_PROMPT.format(limit=int(word_limit*0.8))
     messages = [
         {"role": "system", "content": draft_prompt},
         {"role": "user", "content": formatted_facts}
@@ -92,8 +94,7 @@ def write_biography(facts, word_limit, max_attempt=3):
     if len(problems) > 0:
         string_problems = "\n".join(problems)
         raise ValueError(f"Could not create draft without problems: {string_problems}")
-    biography = draft
-    return biography
+    return draft
 
 if __name__ == "__main__":
     facts = load_facts(facts_path)
