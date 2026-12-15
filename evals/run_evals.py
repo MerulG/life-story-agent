@@ -1,7 +1,10 @@
 from pathlib import Path
 import json
-from biography import write_biography, load_facts, count_words, Draft
+from typing import Literal
+from pydantic import BaseModel, Field
+from biography import write_biography, load_facts, count_words, Draft, Sentence
 from checker import check_biography
+from llm import call_llm
 
 DRAFTS_PATH = Path(__file__).parent / "drafts.json"
 
@@ -31,6 +34,35 @@ def generate_drafts(people):
     with open(DRAFTS_PATH, "w", encoding="utf-8") as f:
         json.dump(drafts, f, indent=2)
 
+class ToneVerdict(BaseModel):
+    reason:str
+    score:Literal[1,2,3,4,5] = Field(description="score to be given based on the tone of the biography draft")
+
+TONE_JUDGE_PROMPT = """
+Judge the tone of this biography draft with a score from 0-5:
+5 = warm, respectful, simple, past tense, fits the person's life. 
+0 = cold, flippant, flowery or over-sentimental.
+give a reason for your score before answering.
+draft:
+"""
+
+def judge_tone(draft):
+    full_draft = " ".join(sentence.text for sentence in draft.sentences)
+    prompt = TONE_JUDGE_PROMPT+full_draft
+    messages = [
+        {"role":"user","content":prompt}
+    ]
+    try:
+        response = call_llm(messages=messages, llm_format=ToneVerdict)
+        tone_verdict = response.choices[0].message.parsed
+        if tone_verdict is None:
+            print("[ERROR] parsed verdict is None")
+            return None
+    except Exception as e:
+        print(f"[ERROR] {e}")
+        return None
+    return tone_verdict
+
 def score_drafts(drafts):
     results=[]
     i=1
@@ -44,6 +76,7 @@ def score_drafts(drafts):
                             "supported": 0,
                             "unsupported": 0,
                             "unchecked": 0,
+                            "tone":0,
                             "passed": False
                             })
             continue
@@ -58,6 +91,7 @@ def score_drafts(drafts):
         supported=0
         unsupported=0
         unchecked=0
+        tone = judge_tone(draft_object)
         for verdict in verdicts:
             if verdict is None:
                 unchecked+=1
@@ -74,9 +108,11 @@ def score_drafts(drafts):
                         "supported":supported,
                         "unsupported":unsupported,
                         "unchecked":unchecked,
+                        "tone":tone,
                         "passed":passed
                         })
-        print(f"draft {i}/{len(drafts)}: name:{entry["name"]} ({entry["word_limit"]}): {words} words OK?:{within_limit}, {supported}/{len(verdicts)} supported")
+        print(f"draft {i}/{len(drafts)}: name:{entry["name"]} ({entry["word_limit"]}): {words} words OK?:{within_limit}, "
+              f"{supported}/{len(verdicts)} supported, tone: {tone}")
         i += 1
     return results
 
@@ -87,3 +123,9 @@ if __name__ == "__main__":
         generate_drafts(ppl)
     drafts = json.loads(DRAFTS_PATH.read_text(encoding="utf-8"))
     results = score_drafts(drafts)
+
+    bad_tone = Draft(
+        sentences=[Sentence(text="Daniel Reyes croaked in a car crash in 2019, which was a bit of a shame.",
+                            fact_ids=["F1"])])
+    bad_tone_verdict = judge_tone(bad_tone)
+    print(bad_tone_verdict)
