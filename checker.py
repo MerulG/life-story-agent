@@ -7,12 +7,14 @@ from biography import format_facts, Sentence, load_facts, Draft, write_biography
 from llm import call_llm
 from pathlib import Path
 
-JUDGE_MODEL = "gpt-6-luna"
+JUDGE_MODEL = "gpt-6.1-terra"
 JUDGE_PROMPT="""
 Assess whether the given sentence is supported by the facts.
-Every detail in the sentence must be stated in the facts.
-Combining two facts into a bigger claim counts as unsupported. 
 Gentle wording is fine, but new details are not.
+Judge like a careful family member, not a lawyer. 
+Normal storytelling words (enjoyed, liked, later, in his spare time, together) and common-sense readings (her husband is her children's father) are fine.
+Mark unsupported only if a family member would say a detail is invented, wrong, or misleading.
+The facts may call the person "she" or "he"; using their name instead is fine.
 sentence={sentence}
 facts={facts}
 """
@@ -21,7 +23,7 @@ facts_path = Path(__file__).parent/"sample_facts_large.json"
 
 class SentenceVerdict(BaseModel):
     reason: str = Field(description="reason for the verdict")
-    verdict:Literal["supported","unsupported"] = Field(description="whether the sentence is supported by the facts")
+    is_supported:Literal["supported","unsupported"] = Field(description="whether the sentence is supported by the facts")
 
 def check_sentence(sentence,facts):
     relevant_facts = [fact for fact in facts if fact["id"] in sentence.fact_ids]
@@ -43,7 +45,7 @@ def check_sentence(sentence,facts):
 
 def draft_passed(sentence_verdicts):
     for sentence_verdict in sentence_verdicts:
-        if sentence_verdict is None or sentence_verdict.verdict != "supported":
+        if sentence_verdict is None or sentence_verdict.is_supported != "supported":
             return False
     return True
 
@@ -95,6 +97,6 @@ if __name__ == "__main__":
         if verdict is None:
             print(f"[ERROR] verdict is none: {sentence.text}")
             continue
-        print(f"sentence: {sentence.text}, supported?: {verdict.verdict}, reason:{verdict.reason}")
+        print(f"sentence: {sentence.text}, supported?: {verdict.is_supported}, reason:{verdict.reason}")
 
     print(f"\n passed?: {passed}")

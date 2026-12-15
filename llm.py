@@ -11,18 +11,19 @@ if LLM_PROVIDER == "openai":
     MODEL = "gpt-6-luna"
     INPUT_PRICE = 0.1  # dollars per 1 million tokens
     OUTPUT_PRICE = 0.5  # dollars per 1 million tokens
-    print(f"[CLIENT] OpenAI: {MODEL}")
+    print(f"[CLIENT] OpenAI")
 elif LLM_PROVIDER == "ollama":
     CLIENT = OpenAI(base_url="http://127.0.0.1:11434/v1", api_key="ollama", max_retries=3)
     MODEL = "llama3.2"
     INPUT_PRICE = 0  # dollars per 1 million tokens
     OUTPUT_PRICE = 0  # dollars per 1 million tokens
-    print(f"[CLIENT] Ollama: {MODEL}")
+    print(f"[CLIENT] Ollama")
 else:
     raise ValueError(f"Unknown provider: '{LLM_PROVIDER}', please use 'openai' or 'ollama'")
 
 
 def call_llm(messages, chosen_model=MODEL, tools=None, llm_format=None):
+    print(f"[MODEL] {chosen_model}")
     start = time.perf_counter()
     if llm_format is None:
         response = CLIENT.chat.completions.create(

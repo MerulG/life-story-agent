@@ -1,0 +1,1902 @@
+[
+  {
+    "text": "Eleanor Marsh was born in 1938 and grew up in Cornwall.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
+      {
+        "id": "F2",
+        "fact": "Eleanor was born in 1938.",
+        "quote": "she was born in 1938"
+      },
+      {
+        "id": "F3",
+        "fact": "She grew up in a small fishing town in Cornwall.",
+        "quote": "grew up in a little fishing town in cornwall"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She trained as a nurse and worked for over thirty years, mostly on a children’s ward.",
+    "fact_ids": [
+      "F8",
+      "F9",
+      "F10"
+    ],
+    "facts": [
+      {
+        "id": "F8",
+        "fact": "She trained as a nurse in Plymouth.",
+        "quote": "trained as a nurse in plymouth"
+      },
+      {
+        "id": "F9",
+        "fact": "She worked as a nurse for over thirty years.",
+        "quote": "nursed for over thirty years"
+      },
+      {
+        "id": "F10",
+        "fact": "She spent most of her career on a children's ward.",
+        "quote": "mostly on the children's ward"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She married Thomas in 1962, and they had two children, Ruth and David.",
+    "fact_ids": [
+      "F12",
+      "F14"
+    ],
+    "facts": [
+      {
+        "id": "F12",
+        "fact": "Eleanor and Thomas married in 1962.",
+        "quote": "they got married in 1962"
+      },
+      {
+        "id": "F14",
+        "fact": "They had two children, Ruth and David.",
+        "quote": "two kids, ruth and david"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She retired in 1998 and died in 2025, aged 87.",
+    "fact_ids": [
+      "F21",
+      "F30"
+    ],
+    "facts": [
+      {
+        "id": "F21",
+        "fact": "She retired in 1998.",
+        "quote": "she retired in 1998"
+      },
+      {
+        "id": "F30",
+        "fact": "She died in 2025 at the age of 87.",
+        "quote": "she died in 2025, she was 87"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Eleanor Marsh was born in 1938 and grew up in a small fishing town in Cornwall, where her father was a fisherman and she was the eldest of four sisters.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
+      {
+        "id": "F2",
+        "fact": "Eleanor was born in 1938.",
+        "quote": "she was born in 1938"
+      },
+      {
+        "id": "F3",
+        "fact": "She grew up in a small fishing town in Cornwall.",
+        "quote": "grew up in a little fishing town in cornwall"
+      },
+      {
+        "id": "F4",
+        "fact": "Her father was a fisherman.",
+        "quote": "her dad was a fisherman"
+      },
+      {
+        "id": "F5",
+        "fact": "She was the eldest of four sisters.",
+        "quote": "she was the eldest of four girls"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "As a child, she learned to swim in the sea, then left school at fifteen to work in a bakery before training as a nurse in Plymouth.",
+    "fact_ids": [
+      "F6",
+      "F7",
+      "F8"
+    ],
+    "facts": [
+      {
+        "id": "F6",
+        "fact": "She learned to swim in the sea as a child.",
+        "quote": "learned to swim in the sea when she was little"
+      },
+      {
+        "id": "F7",
+        "fact": "She left school at fifteen to work in a bakery.",
+        "quote": "left school at fifteen and worked in the bakery"
+      },
+      {
+        "id": "F8",
+        "fact": "She trained as a nurse in Plymouth.",
+        "quote": "trained as a nurse in plymouth"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She nursed for more than thirty years, spending most of her career on a children’s ward.",
+    "fact_ids": [
+      "F9",
+      "F10"
+    ],
+    "facts": [
+      {
+        "id": "F9",
+        "fact": "She worked as a nurse for over thirty years.",
+        "quote": "nursed for over thirty years"
+      },
+      {
+        "id": "F10",
+        "fact": "She spent most of her career on a children's ward.",
+        "quote": "mostly on the children's ward"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "At a dance in 1960, she met Thomas, a carpenter, and they married in 1962; they had two children, Ruth and David, and moved to Bristol in 1970.",
+    "fact_ids": [
+      "F11",
+      "F12",
+      "F13",
+      "F14",
+      "F15"
+    ],
+    "facts": [
+      {
+        "id": "F11",
+        "fact": "She met her husband, Thomas, at a dance in 1960.",
+        "quote": "met thomas at a dance in 1960"
+      },
+      {
+        "id": "F12",
+        "fact": "Eleanor and Thomas married in 1962.",
+        "quote": "they got married in 1962"
+      },
+      {
+        "id": "F13",
+        "fact": "Thomas was a carpenter.",
+        "quote": "thomas was a carpenter"
+      },
+      {
+        "id": "F14",
+        "fact": "They had two children, Ruth and David.",
+        "quote": "two kids, ruth and david"
+      },
+      {
+        "id": "F15",
+        "fact": "The family moved to Bristol in 1970.",
+        "quote": "moved to bristol in 1970"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She had five grandchildren and knitted jumpers for them, while tending her roses, baking bread every Sunday, and enjoying crossword puzzles.",
+    "fact_ids": [
+      "F16",
+      "F17",
+      "F18",
+      "F22",
+      "F24"
+    ],
+    "facts": [
+      {
+        "id": "F16",
+        "fact": "She had five grandchildren.",
+        "quote": "five grandchildren"
+      },
+      {
+        "id": "F17",
+        "fact": "She loved gardening, especially growing roses.",
+        "quote": "loved her garden, especially her roses"
+      },
+      {
+        "id": "F18",
+        "fact": "She baked bread every Sunday.",
+        "quote": "baked bread every sunday"
+      },
+      {
+        "id": "F22",
+        "fact": "She enjoyed crossword puzzles.",
+        "quote": "loved her crosswords"
+      },
+      {
+        "id": "F24",
+        "fact": "She knitted jumpers for all her grandchildren.",
+        "quote": "knitted jumpers for all the grandkids"
+      }
+    ],
+    "label": "unsupported"
+  },
+  {
+    "text": "She sang in the church choir for twenty years and, after retiring in 1998, volunteered at a local food bank.",
+    "fact_ids": [
+      "F19",
+      "F20",
+      "F21"
+    ],
+    "facts": [
+      {
+        "id": "F19",
+        "fact": "She sang in the church choir for twenty years.",
+        "quote": "sang in the church choir for twenty years"
+      },
+      {
+        "id": "F20",
+        "fact": "She volunteered at a local food bank after retiring.",
+        "quote": "volunteered at the food bank after she retired"
+      },
+      {
+        "id": "F21",
+        "fact": "She retired in 1998.",
+        "quote": "she retired in 1998"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She enjoyed a trip to Italy for her seventieth birthday, had a cat called Biscuit, and walked by the river each morning.",
+    "fact_ids": [
+      "F23",
+      "F25",
+      "F29"
+    ],
+    "facts": [
+      {
+        "id": "F23",
+        "fact": "She went on a trip to Italy for her seventieth birthday.",
+        "quote": "went to italy for her 70th"
+      },
+      {
+        "id": "F25",
+        "fact": "She had a cat called Biscuit.",
+        "quote": "her cat biscuit"
+      },
+      {
+        "id": "F29",
+        "fact": "She walked along the river every morning.",
+        "quote": "walked by the river every morning"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Known for her humour, she often said that a cup of tea could fix most things; Thomas died in 2010, and Eleanor died in 2025 at the age of 87.",
+    "fact_ids": [
+      "F26",
+      "F27",
+      "F28",
+      "F30"
+    ],
+    "facts": [
+      {
+        "id": "F26",
+        "fact": "Thomas died in 2010.",
+        "quote": "thomas passed in 2010"
+      },
+      {
+        "id": "F27",
+        "fact": "She was known for her sense of humour.",
+        "quote": "she was so funny"
+      },
+      {
+        "id": "F28",
+        "fact": "She always said 'a cup of tea fixes most things'.",
+        "quote": "a cup of tea fixes most things"
+      },
+      {
+        "id": "F30",
+        "fact": "She died in 2025 at the age of 87.",
+        "quote": "she died in 2025, she was 87"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Samuel Okafor drove buses for thirty years and supported Leyton Orient.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Samuel Okafor.",
+        "quote": "his name was samuel okafor"
+      },
+      {
+        "id": "F2",
+        "fact": "He was a bus driver for thirty years.",
+        "quote": "drove the buses for thirty years"
+      },
+      {
+        "id": "F3",
+        "fact": "He supported Leyton Orient.",
+        "quote": "he supported leyton orient"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He had two children and died in 2024.",
+    "fact_ids": [
+      "F4",
+      "F5"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "He had two children.",
+        "quote": "he had two kids"
+      },
+      {
+        "id": "F5",
+        "fact": "He died in 2024.",
+        "quote": "he died in 2024"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Samuel Okafor drove buses for thirty years and supported Leyton Orient.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Samuel Okafor.",
+        "quote": "his name was samuel okafor"
+      },
+      {
+        "id": "F2",
+        "fact": "He was a bus driver for thirty years.",
+        "quote": "drove the buses for thirty years"
+      },
+      {
+        "id": "F3",
+        "fact": "He supported Leyton Orient.",
+        "quote": "he supported leyton orient"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He had two children and died in 2024.",
+    "fact_ids": [
+      "F4",
+      "F5"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "He had two children.",
+        "quote": "he had two kids"
+      },
+      {
+        "id": "F5",
+        "fact": "He died in 2024.",
+        "quote": "he died in 2024"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Margaret Lindqvist was born in Sweden and moved to Leeds in 1962.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Margaret Lindqvist.",
+        "quote": "her name was margaret lindqvist"
+      },
+      {
+        "id": "F2",
+        "fact": "She was born in Sweden.",
+        "quote": "she was born in sweden"
+      },
+      {
+        "id": "F3",
+        "fact": "She moved to Leeds in 1962.",
+        "quote": "moved to leeds in 1962"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She worked as a seamstress and sang in the church choir.",
+    "fact_ids": [
+      "F4",
+      "F5"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "She worked as a seamstress.",
+        "quote": "she was a seamstress"
+      },
+      {
+        "id": "F5",
+        "fact": "She sang in the church choir.",
+        "quote": "sang in the church choir"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She died in 2023 at the age of 84.",
+    "fact_ids": [
+      "F6"
+    ],
+    "facts": [
+      {
+        "id": "F6",
+        "fact": "She died in 2023 aged 84.",
+        "quote": "she passed in 2023, she was 84"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Margaret Lindqvist was born in Sweden and moved to Leeds in 1962.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Margaret Lindqvist.",
+        "quote": "her name was margaret lindqvist"
+      },
+      {
+        "id": "F2",
+        "fact": "She was born in Sweden.",
+        "quote": "she was born in sweden"
+      },
+      {
+        "id": "F3",
+        "fact": "She moved to Leeds in 1962.",
+        "quote": "moved to leeds in 1962"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She worked as a seamstress and sang in the church choir.",
+    "fact_ids": [
+      "F4",
+      "F5"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "She worked as a seamstress.",
+        "quote": "she was a seamstress"
+      },
+      {
+        "id": "F5",
+        "fact": "She sang in the church choir.",
+        "quote": "sang in the church choir"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She died in 2023 at the age of 84.",
+    "fact_ids": [
+      "F6"
+    ],
+    "facts": [
+      {
+        "id": "F6",
+        "fact": "She died in 2023 aged 84.",
+        "quote": "she passed in 2023, she was 84"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Daniel Reyes was born in 1996 and grew up in Bristol.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Daniel Reyes.",
+        "quote": "his name was daniel reyes"
+      },
+      {
+        "id": "F2",
+        "fact": "He was born in 1996.",
+        "quote": "he was born in 1996"
+      },
+      {
+        "id": "F3",
+        "fact": "He grew up in Bristol.",
+        "quote": "he grew up in bristol"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He studied to become a vet, played bass in a band with friends, and volunteered at an animal shelter on weekends.",
+    "fact_ids": [
+      "F4",
+      "F5",
+      "F7"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "He was studying to become a vet.",
+        "quote": "he was studying to be a vet"
+      },
+      {
+        "id": "F5",
+        "fact": "He played bass guitar in a band with his friends.",
+        "quote": "played bass in a band with his mates"
+      },
+      {
+        "id": "F7",
+        "fact": "He volunteered at an animal shelter on weekends.",
+        "quote": "volunteered at the animal shelter at weekends"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He loved hiking and making people laugh; he died in a car accident in 2019, aged 23.",
+    "fact_ids": [
+      "F8",
+      "F9",
+      "F10",
+      "F11"
+    ],
+    "facts": [
+      {
+        "id": "F8",
+        "fact": "He loved hiking in the Brecon Beacons.",
+        "quote": "loved hiking in the brecon beacons"
+      },
+      {
+        "id": "F9",
+        "fact": "He was known for making people laugh.",
+        "quote": "he always made everyone laugh"
+      },
+      {
+        "id": "F10",
+        "fact": "He died in a car accident in 2019.",
+        "quote": "he died in a car accident in 2019"
+      },
+      {
+        "id": "F11",
+        "fact": "He was 23 when he died.",
+        "quote": "he was only 23"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Daniel Reyes was born in 1996 and grew up in Bristol.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Daniel Reyes.",
+        "quote": "his name was daniel reyes"
+      },
+      {
+        "id": "F2",
+        "fact": "He was born in 1996.",
+        "quote": "he was born in 1996"
+      },
+      {
+        "id": "F3",
+        "fact": "He grew up in Bristol.",
+        "quote": "he grew up in bristol"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He was studying to become a vet, played bass guitar in a band with his friends, and volunteered at an animal shelter on weekends.",
+    "fact_ids": [
+      "F4",
+      "F5",
+      "F7"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "He was studying to become a vet.",
+        "quote": "he was studying to be a vet"
+      },
+      {
+        "id": "F5",
+        "fact": "He played bass guitar in a band with his friends.",
+        "quote": "played bass in a band with his mates"
+      },
+      {
+        "id": "F7",
+        "fact": "He volunteered at an animal shelter on weekends.",
+        "quote": "volunteered at the animal shelter at weekends"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He had a younger sister named Lucia, loved hiking in the Brecon Beacons, and was known for making people laugh.",
+    "fact_ids": [
+      "F6",
+      "F8",
+      "F9"
+    ],
+    "facts": [
+      {
+        "id": "F6",
+        "fact": "He had a younger sister called Lucia.",
+        "quote": "his little sister lucia"
+      },
+      {
+        "id": "F8",
+        "fact": "He loved hiking in the Brecon Beacons.",
+        "quote": "loved hiking in the brecon beacons"
+      },
+      {
+        "id": "F9",
+        "fact": "He was known for making people laugh.",
+        "quote": "he always made everyone laugh"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He died in a car accident in 2019, aged 23.",
+    "fact_ids": [
+      "F10",
+      "F11"
+    ],
+    "facts": [
+      {
+        "id": "F10",
+        "fact": "He died in a car accident in 2019.",
+        "quote": "he died in a car accident in 2019"
+      },
+      {
+        "id": "F11",
+        "fact": "He was 23 when he died.",
+        "quote": "he was only 23"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Harold Pembrook was born in 1931 and ran his family’s dairy farm in Shropshire, keeping about sixty cows.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Harold Pembrook.",
+        "quote": "his name was harold pembrook"
+      },
+      {
+        "id": "F2",
+        "fact": "He was born in 1931.",
+        "quote": "born in 1931"
+      },
+      {
+        "id": "F3",
+        "fact": "He ran a dairy farm in Shropshire.",
+        "quote": "ran a dairy farm in shropshire"
+      },
+      {
+        "id": "F4",
+        "fact": "The farm had been in his family for three generations.",
+        "quote": "the farm had been in the family three generations"
+      },
+      {
+        "id": "F5",
+        "fact": "He kept about sixty cows.",
+        "quote": "about sixty cows"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He married Joan in 1955, and they had three sons.",
+    "fact_ids": [
+      "F6",
+      "F7"
+    ],
+    "facts": [
+      {
+        "id": "F6",
+        "fact": "He married Joan in 1955.",
+        "quote": "married joan in 1955"
+      },
+      {
+        "id": "F7",
+        "fact": "He and Joan had three sons.",
+        "quote": "they had three boys"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He handed the farm to his eldest son in 1996 and died in 2021 at the age of 90.",
+    "fact_ids": [
+      "F11",
+      "F13"
+    ],
+    "facts": [
+      {
+        "id": "F11",
+        "fact": "He handed the farm to his eldest son in 1996.",
+        "quote": "handed the farm to our eldest in 1996"
+      },
+      {
+        "id": "F13",
+        "fact": "He died in 2021 at the age of 90.",
+        "quote": "he died in 2021, he was 90"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Harold Pembrook was born in 1931 and ran a dairy farm in Shropshire that had been in his family for three generations, keeping about sixty cows.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Harold Pembrook.",
+        "quote": "his name was harold pembrook"
+      },
+      {
+        "id": "F2",
+        "fact": "He was born in 1931.",
+        "quote": "born in 1931"
+      },
+      {
+        "id": "F3",
+        "fact": "He ran a dairy farm in Shropshire.",
+        "quote": "ran a dairy farm in shropshire"
+      },
+      {
+        "id": "F4",
+        "fact": "The farm had been in his family for three generations.",
+        "quote": "the farm had been in the family three generations"
+      },
+      {
+        "id": "F5",
+        "fact": "He kept about sixty cows.",
+        "quote": "about sixty cows"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He married Joan in 1955, and they had three sons.",
+    "fact_ids": [
+      "F6",
+      "F7"
+    ],
+    "facts": [
+      {
+        "id": "F6",
+        "fact": "He married Joan in 1955.",
+        "quote": "married joan in 1955"
+      },
+      {
+        "id": "F7",
+        "fact": "He and Joan had three sons.",
+        "quote": "they had three boys"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He got up at five every morning to milk the cows and won a ploughing competition in 1960.",
+    "fact_ids": [
+      "F8",
+      "F9"
+    ],
+    "facts": [
+      {
+        "id": "F8",
+        "fact": "He got up at five every morning to milk the cows.",
+        "quote": "up at five every morning for milking"
+      },
+      {
+        "id": "F9",
+        "fact": "He won a ploughing competition in 1960.",
+        "quote": "won the ploughing match in 1960"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He served as a churchwarden for twenty years, handed the farm to his eldest son in 1996, and enjoyed listening to cricket on the radio.",
+    "fact_ids": [
+      "F10",
+      "F11",
+      "F12"
+    ],
+    "facts": [
+      {
+        "id": "F10",
+        "fact": "He was a churchwarden for twenty years.",
+        "quote": "churchwarden for twenty years"
+      },
+      {
+        "id": "F11",
+        "fact": "He handed the farm to his eldest son in 1996.",
+        "quote": "handed the farm to our eldest in 1996"
+      },
+      {
+        "id": "F12",
+        "fact": "He enjoyed watching cricket on the radio.",
+        "quote": "listening to the cricket on the radio"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He died in 2021 at the age of 90.",
+    "fact_ids": [
+      "F13"
+    ],
+    "facts": [
+      {
+        "id": "F13",
+        "fact": "He died in 2021 at the age of 90.",
+        "quote": "he died in 2021, he was 90"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Priya Nair was born in Kerala, India, in 1950, and moved to Birmingham with her parents at twelve.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Priya Nair.",
+        "quote": "her name was priya nair"
+      },
+      {
+        "id": "F2",
+        "fact": "She was born in Kerala, India in 1950.",
+        "quote": "born in kerala in 1950"
+      },
+      {
+        "id": "F3",
+        "fact": "She came to Birmingham with her parents when she was twelve.",
+        "quote": "came to birmingham with her parents when she was twelve"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She taught maths for 35 years, became department head in 1988, and ran a free homework club.",
+    "fact_ids": [
+      "F4",
+      "F5",
+      "F6"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "She taught maths at a secondary school for 35 years.",
+        "quote": "taught maths at the secondary school for 35 years"
+      },
+      {
+        "id": "F5",
+        "fact": "She became head of the maths department in 1988.",
+        "quote": "head of maths from 1988"
+      },
+      {
+        "id": "F6",
+        "fact": "She ran a free homework club after school.",
+        "quote": "ran a free homework club after school"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She married Vikram, had a daughter, Anjali, loved cooking fish curry, and died in 2022.",
+    "fact_ids": [
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F13"
+    ],
+    "facts": [
+      {
+        "id": "F7",
+        "fact": "She married Vikram in 1974.",
+        "quote": "married vikram in 1974"
+      },
+      {
+        "id": "F8",
+        "fact": "She had one daughter, Anjali.",
+        "quote": "one daughter, anjali"
+      },
+      {
+        "id": "F9",
+        "fact": "She loved cooking for big family gatherings.",
+        "quote": "loved cooking for the whole family"
+      },
+      {
+        "id": "F10",
+        "fact": "Her signature dish was fish curry.",
+        "quote": "her fish curry"
+      },
+      {
+        "id": "F13",
+        "fact": "She died in 2022.",
+        "quote": "she died in 2022"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Priya Nair was born in Kerala, India, in 1950, and moved to Birmingham with her parents when she was twelve.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Priya Nair.",
+        "quote": "her name was priya nair"
+      },
+      {
+        "id": "F2",
+        "fact": "She was born in Kerala, India in 1950.",
+        "quote": "born in kerala in 1950"
+      },
+      {
+        "id": "F3",
+        "fact": "She came to Birmingham with her parents when she was twelve.",
+        "quote": "came to birmingham with her parents when she was twelve"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She taught maths at a secondary school for 35 years, became head of the department in 1988, and ran a free after-school homework club.",
+    "fact_ids": [
+      "F4",
+      "F5",
+      "F6"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "She taught maths at a secondary school for 35 years.",
+        "quote": "taught maths at the secondary school for 35 years"
+      },
+      {
+        "id": "F5",
+        "fact": "She became head of the maths department in 1988.",
+        "quote": "head of maths from 1988"
+      },
+      {
+        "id": "F6",
+        "fact": "She ran a free homework club after school.",
+        "quote": "ran a free homework club after school"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She married Vikram in 1974, and they had one daughter, Anjali.",
+    "fact_ids": [
+      "F7",
+      "F8"
+    ],
+    "facts": [
+      {
+        "id": "F7",
+        "fact": "She married Vikram in 1974.",
+        "quote": "married vikram in 1974"
+      },
+      {
+        "id": "F8",
+        "fact": "She had one daughter, Anjali.",
+        "quote": "one daughter, anjali"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She loved cooking for large family gatherings, where her signature dish was fish curry, and she grew chillies in her greenhouse.",
+    "fact_ids": [
+      "F9",
+      "F10",
+      "F11"
+    ],
+    "facts": [
+      {
+        "id": "F9",
+        "fact": "She loved cooking for big family gatherings.",
+        "quote": "loved cooking for the whole family"
+      },
+      {
+        "id": "F10",
+        "fact": "Her signature dish was fish curry.",
+        "quote": "her fish curry"
+      },
+      {
+        "id": "F11",
+        "fact": "She grew chillies in her greenhouse.",
+        "quote": "grew chillies in the greenhouse"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She often encouraged people by saying that nobody was inherently bad at maths, and she died in 2022.",
+    "fact_ids": [
+      "F12",
+      "F13"
+    ],
+    "facts": [
+      {
+        "id": "F12",
+        "fact": "She often said 'there is no such thing as being bad at maths'.",
+        "quote": "there is no such thing as being bad at maths"
+      },
+      {
+        "id": "F13",
+        "fact": "She died in 2022.",
+        "quote": "she died in 2022"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Thomas Whitfield, known as Tom, was born in Sheffield in 1945.",
+    "fact_ids": [
+      "F1",
+      "F3",
+      "F4"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Thomas Whitfield.",
+        "quote": "his name was thomas whitfield"
+      },
+      {
+        "id": "F3",
+        "fact": "Everyone called him Tom.",
+        "quote": "everyone called him tom"
+      },
+      {
+        "id": "F4",
+        "fact": "He was born in Sheffield in 1945.",
+        "quote": "born in sheffield in 1945"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He worked in a steelworks as a young man, later became an electrician, married Brenda in 1968, and they had two daughters.",
+    "fact_ids": [
+      "F5",
+      "F6",
+      "F7",
+      "F8"
+    ],
+    "facts": [
+      {
+        "id": "F5",
+        "fact": "He worked in a steelworks as a young man.",
+        "quote": "worked at the steelworks when he was young"
+      },
+      {
+        "id": "F6",
+        "fact": "He later became an electrician.",
+        "quote": "then he became an electrician"
+      },
+      {
+        "id": "F7",
+        "fact": "He married Brenda in 1968.",
+        "quote": "married brenda in 1968"
+      },
+      {
+        "id": "F8",
+        "fact": "He and Brenda had two daughters.",
+        "quote": "they had two girls"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He built model railways in his loft and died in 2020, aged 75.",
+    "fact_ids": [
+      "F9",
+      "F11"
+    ],
+    "facts": [
+      {
+        "id": "F9",
+        "fact": "He built model railways in his loft.",
+        "quote": "built model railways up in the loft"
+      },
+      {
+        "id": "F11",
+        "fact": "He died in 2020 aged 75.",
+        "quote": "he died in 2020, he was 75"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Thomas Whitfield, whose father was also named Thomas, was known to everyone as Tom.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Thomas Whitfield.",
+        "quote": "his name was thomas whitfield"
+      },
+      {
+        "id": "F2",
+        "fact": "His father was also called Thomas.",
+        "quote": "his dad was called thomas too"
+      },
+      {
+        "id": "F3",
+        "fact": "Everyone called him Tom.",
+        "quote": "everyone called him tom"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Born in Sheffield in 1945, he worked at a steelworks as a young man before later becoming an electrician.",
+    "fact_ids": [
+      "F4",
+      "F5",
+      "F6"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "He was born in Sheffield in 1945.",
+        "quote": "born in sheffield in 1945"
+      },
+      {
+        "id": "F5",
+        "fact": "He worked in a steelworks as a young man.",
+        "quote": "worked at the steelworks when he was young"
+      },
+      {
+        "id": "F6",
+        "fact": "He later became an electrician.",
+        "quote": "then he became an electrician"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He married Brenda in 1968, and they had two daughters.",
+    "fact_ids": [
+      "F7",
+      "F8"
+    ],
+    "facts": [
+      {
+        "id": "F7",
+        "fact": "He married Brenda in 1968.",
+        "quote": "married brenda in 1968"
+      },
+      {
+        "id": "F8",
+        "fact": "He and Brenda had two daughters.",
+        "quote": "they had two girls"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "In his spare time, he built model railways in his loft and enjoyed fishing.",
+    "fact_ids": [
+      "F9",
+      "F10"
+    ],
+    "facts": [
+      {
+        "id": "F9",
+        "fact": "He built model railways in his loft.",
+        "quote": "built model railways up in the loft"
+      },
+      {
+        "id": "F10",
+        "fact": "He was a keen fisherman.",
+        "quote": "he loved his fishing"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He died in 2020, aged 75.",
+    "fact_ids": [
+      "F11"
+    ],
+    "facts": [
+      {
+        "id": "F11",
+        "fact": "He died in 2020 aged 75.",
+        "quote": "he died in 2020, he was 75"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Ada Mensah was born in Accra, Ghana, in 1940, one of seven children.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Ada Mensah.",
+        "quote": "her name was ada mensah"
+      },
+      {
+        "id": "F2",
+        "fact": "She was born in Accra, Ghana in 1940.",
+        "quote": "born in accra in 1940"
+      },
+      {
+        "id": "F3",
+        "fact": "She was one of seven children.",
+        "quote": "one of seven children"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "In 1961, she came to London to train as a nurse and worked at St Thomas' Hospital; she became a midwife in 1970 and delivered hundreds of babies.",
+    "fact_ids": [
+      "F4",
+      "F5",
+      "F6",
+      "F7"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "She came to London in 1961 to train as a nurse.",
+        "quote": "came to london in 1961 to train as a nurse"
+      },
+      {
+        "id": "F5",
+        "fact": "She worked at St Thomas' Hospital.",
+        "quote": "worked at st thomas'"
+      },
+      {
+        "id": "F6",
+        "fact": "She became a midwife in 1970.",
+        "quote": "she became a midwife in 1970"
+      },
+      {
+        "id": "F7",
+        "fact": "She delivered hundreds of babies.",
+        "quote": "delivered hundreds of babies"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She married Kofi in 1965, and together they had four children and nine grandchildren.",
+    "fact_ids": [
+      "F8",
+      "F9",
+      "F10"
+    ],
+    "facts": [
+      {
+        "id": "F8",
+        "fact": "She married Kofi in 1965.",
+        "quote": "married kofi in 1965"
+      },
+      {
+        "id": "F9",
+        "fact": "She had four children.",
+        "quote": "she had four children"
+      },
+      {
+        "id": "F10",
+        "fact": "She had nine grandchildren.",
+        "quote": "nine grandchildren"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She made her home in Peckham for over fifty years, helped found her church's women's group, and loved wearing bright kente cloth on Sundays.",
+    "fact_ids": [
+      "F11",
+      "F12",
+      "F13"
+    ],
+    "facts": [
+      {
+        "id": "F11",
+        "fact": "She lived in Peckham for over fifty years.",
+        "quote": "lived in peckham for over fifty years"
+      },
+      {
+        "id": "F12",
+        "fact": "She was a founding member of her church's women's group.",
+        "quote": "helped start the women's group at church"
+      },
+      {
+        "id": "F13",
+        "fact": "She loved wearing bright kente cloth on Sundays.",
+        "quote": "loved wearing her kente on sundays"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "At family celebrations, she made jollof rice, and every few years she returned to visit Ghana.",
+    "fact_ids": [
+      "F14",
+      "F15"
+    ],
+    "facts": [
+      {
+        "id": "F14",
+        "fact": "She made jollof rice for every family celebration.",
+        "quote": "jollof rice at every party"
+      },
+      {
+        "id": "F15",
+        "fact": "She went back to visit Ghana every few years.",
+        "quote": "went back home to ghana every few years"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "After retiring in 2002, she mentored young nurses, and in 2005 she received an MBE for her services to nursing.",
+    "fact_ids": [
+      "F16",
+      "F17",
+      "F18"
+    ],
+    "facts": [
+      {
+        "id": "F16",
+        "fact": "She retired in 2002.",
+        "quote": "retired in 2002"
+      },
+      {
+        "id": "F17",
+        "fact": "After retiring she mentored young nurses.",
+        "quote": "mentored the young nurses after she retired"
+      },
+      {
+        "id": "F18",
+        "fact": "She was awarded an MBE for services to nursing in 2005.",
+        "quote": "got her mbe for nursing in 2005"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She loved highlife music and was remembered for her warmth and loud laugh; Kofi died in 2015.",
+    "fact_ids": [
+      "F19",
+      "F20",
+      "F21"
+    ],
+    "facts": [
+      {
+        "id": "F19",
+        "fact": "She loved listening to highlife music.",
+        "quote": "loved her highlife music"
+      },
+      {
+        "id": "F20",
+        "fact": "She was known for her warmth and her loud laugh.",
+        "quote": "so warm, and that big laugh"
+      },
+      {
+        "id": "F21",
+        "fact": "Kofi died in 2015.",
+        "quote": "kofi passed in 2015"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Ada died in 2024 at the age of 84.",
+    "fact_ids": [
+      "F22"
+    ],
+    "facts": [
+      {
+        "id": "F22",
+        "fact": "She died in 2024 at the age of 84.",
+        "quote": "died in 2024, she was 84"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "George Tanaka was born in Manchester in 1958 and studied engineering at university.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was George Tanaka.",
+        "quote": "his name was george tanaka"
+      },
+      {
+        "id": "F2",
+        "fact": "He was born in Manchester in 1958.",
+        "quote": "born in manchester in 1958"
+      },
+      {
+        "id": "F3",
+        "fact": "He studied engineering at university.",
+        "quote": "studied engineering at uni"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Quiet and patient, he designed bridges, cycled to work daily, and grew bonsai trees.",
+    "fact_ids": [
+      "F4",
+      "F5",
+      "F8",
+      "F9"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "He designed bridges for a living.",
+        "quote": "he designed bridges"
+      },
+      {
+        "id": "F5",
+        "fact": "He was a quiet and patient man.",
+        "quote": "quiet, very patient"
+      },
+      {
+        "id": "F8",
+        "fact": "He grew bonsai trees.",
+        "quote": "grew bonsai trees"
+      },
+      {
+        "id": "F9",
+        "fact": "He cycled to work every day.",
+        "quote": "cycled to work every day"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He married Sarah in 1985, and they had a son, Ben; diagnosed with cancer in 2021, he died in 2023.",
+    "fact_ids": [
+      "F6",
+      "F7",
+      "F10",
+      "F11"
+    ],
+    "facts": [
+      {
+        "id": "F6",
+        "fact": "He married Sarah in 1985.",
+        "quote": "married sarah in 1985"
+      },
+      {
+        "id": "F7",
+        "fact": "They had one son, Ben.",
+        "quote": "one son, ben"
+      },
+      {
+        "id": "F10",
+        "fact": "He was diagnosed with cancer in 2021.",
+        "quote": "diagnosed with cancer in 2021"
+      },
+      {
+        "id": "F11",
+        "fact": "He died in 2023.",
+        "quote": "he died in 2023"
+      }
+    ],
+    "label": "unsupported"
+  },
+  {
+    "text": "George Tanaka was born in Manchester in 1958 and studied engineering at university.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was George Tanaka.",
+        "quote": "his name was george tanaka"
+      },
+      {
+        "id": "F2",
+        "fact": "He was born in Manchester in 1958.",
+        "quote": "born in manchester in 1958"
+      },
+      {
+        "id": "F3",
+        "fact": "He studied engineering at university.",
+        "quote": "studied engineering at uni"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He was a quiet, patient man who designed bridges for a living and cycled to work every day.",
+    "fact_ids": [
+      "F4",
+      "F5",
+      "F9"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "He designed bridges for a living.",
+        "quote": "he designed bridges"
+      },
+      {
+        "id": "F5",
+        "fact": "He was a quiet and patient man.",
+        "quote": "quiet, very patient"
+      },
+      {
+        "id": "F9",
+        "fact": "He cycled to work every day.",
+        "quote": "cycled to work every day"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "In 1985, he married Sarah, and they had one son, Ben.",
+    "fact_ids": [
+      "F6",
+      "F7"
+    ],
+    "facts": [
+      {
+        "id": "F6",
+        "fact": "He married Sarah in 1985.",
+        "quote": "married sarah in 1985"
+      },
+      {
+        "id": "F7",
+        "fact": "They had one son, Ben.",
+        "quote": "one son, ben"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "He grew bonsai trees, was diagnosed with cancer in 2021, and died in 2023.",
+    "fact_ids": [
+      "F8",
+      "F10",
+      "F11"
+    ],
+    "facts": [
+      {
+        "id": "F8",
+        "fact": "He grew bonsai trees.",
+        "quote": "grew bonsai trees"
+      },
+      {
+        "id": "F10",
+        "fact": "He was diagnosed with cancer in 2021.",
+        "quote": "diagnosed with cancer in 2021"
+      },
+      {
+        "id": "F11",
+        "fact": "He died in 2023.",
+        "quote": "he died in 2023"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Rose Callaghan was born in Dublin in 1925 and moved to Liverpool after the war.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Rose Callaghan.",
+        "quote": "her name was rose callaghan"
+      },
+      {
+        "id": "F2",
+        "fact": "She was born in Dublin in 1925.",
+        "quote": "born in dublin in 1925"
+      },
+      {
+        "id": "F3",
+        "fact": "She moved to Liverpool after the war.",
+        "quote": "moved to liverpool after the war"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "With her husband Patrick, she ran The Anchor for forty years and knew every regular by name.",
+    "fact_ids": [
+      "F4",
+      "F5",
+      "F6"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "She ran a pub called The Anchor with her husband Patrick.",
+        "quote": "ran the anchor with patrick"
+      },
+      {
+        "id": "F5",
+        "fact": "She ran The Anchor for forty years.",
+        "quote": "forty years at the anchor"
+      },
+      {
+        "id": "F6",
+        "fact": "She knew every regular by name.",
+        "quote": "knew every regular by name"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She died in 2025, aged 100.",
+    "fact_ids": [
+      "F14"
+    ],
+    "facts": [
+      {
+        "id": "F14",
+        "fact": "She died in 2025 at the age of 100.",
+        "quote": "she died in 2025, she was 100"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Rose Callaghan was born in Dublin in 1925 and moved to Liverpool after the war.",
+    "fact_ids": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Rose Callaghan.",
+        "quote": "her name was rose callaghan"
+      },
+      {
+        "id": "F2",
+        "fact": "She was born in Dublin in 1925.",
+        "quote": "born in dublin in 1925"
+      },
+      {
+        "id": "F3",
+        "fact": "She moved to Liverpool after the war.",
+        "quote": "moved to liverpool after the war"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "With her husband Patrick, she ran The Anchor for forty years, knew every regular by name, and was famous for her stories about old Liverpool.",
+    "fact_ids": [
+      "F4",
+      "F5",
+      "F6",
+      "F13"
+    ],
+    "facts": [
+      {
+        "id": "F4",
+        "fact": "She ran a pub called The Anchor with her husband Patrick.",
+        "quote": "ran the anchor with patrick"
+      },
+      {
+        "id": "F5",
+        "fact": "She ran The Anchor for forty years.",
+        "quote": "forty years at the anchor"
+      },
+      {
+        "id": "F6",
+        "fact": "She knew every regular by name.",
+        "quote": "knew every regular by name"
+      },
+      {
+        "id": "F13",
+        "fact": "She was famous for her stories about old Liverpool.",
+        "quote": "her stories about old liverpool"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She had five children, played the piano at closing time, and was a talented darts player.",
+    "fact_ids": [
+      "F7",
+      "F8",
+      "F9"
+    ],
+    "facts": [
+      {
+        "id": "F7",
+        "fact": "She had five children.",
+        "quote": "she had five kids"
+      },
+      {
+        "id": "F8",
+        "fact": "She played the piano at closing time.",
+        "quote": "played the piano at closing time"
+      },
+      {
+        "id": "F9",
+        "fact": "She was a talented darts player.",
+        "quote": "she was brilliant at darts"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Patrick died in 1990, and Rose lived to see her first great-great-grandchild.",
+    "fact_ids": [
+      "F10",
+      "F11"
+    ],
+    "facts": [
+      {
+        "id": "F10",
+        "fact": "Patrick died in 1990.",
+        "quote": "patrick died in 1990"
+      },
+      {
+        "id": "F11",
+        "fact": "She lived to see her first great-great-grandchild.",
+        "quote": "lived to see her first great-great-grandchild"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "She liked to warn people not to trust a man who left his pint unfinished.",
+    "fact_ids": [
+      "F12"
+    ],
+    "facts": [
+      {
+        "id": "F12",
+        "fact": "She said 'never trust a man who doesn't finish his pint'.",
+        "quote": "never trust a man who doesn't finish his pint"
+      }
+    ],
+    "label": "supported"
+  },
+  {
+    "text": "Rose died in 2025 at the age of 100.",
+    "fact_ids": [
+      "F14"
+    ],
+    "facts": [
+      {
+        "id": "F14",
+        "fact": "She died in 2025 at the age of 100.",
+        "quote": "she died in 2025, she was 100"
+      }
+    ],
+    "label": "supported"
+  }
+]
