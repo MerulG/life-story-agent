@@ -34,6 +34,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
+      {
         "id": "F8",
         "fact": "She trained as a nurse in Plymouth.",
         "quote": "trained as a nurse in plymouth"
@@ -59,6 +64,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
+      {
         "id": "F12",
         "fact": "Eleanor and Thomas married in 1962.",
         "quote": "they got married in 1962"
@@ -78,6 +88,11 @@
       "F30"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
       {
         "id": "F21",
         "fact": "She retired in 1998.",
@@ -138,6 +153,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
+      {
         "id": "F6",
         "fact": "She learned to swim in the sea as a child.",
         "quote": "learned to swim in the sea when she was little"
@@ -163,6 +183,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
+      {
         "id": "F9",
         "fact": "She worked as a nurse for over thirty years.",
         "quote": "nursed for over thirty years"
@@ -185,6 +210,11 @@
       "F15"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
       {
         "id": "F11",
         "fact": "She met her husband, Thomas, at a dance in 1960.",
@@ -224,6 +254,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
+      {
         "id": "F16",
         "fact": "She had five grandchildren.",
         "quote": "five grandchildren"
@@ -260,6 +295,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
+      {
         "id": "F19",
         "fact": "She sang in the church choir for twenty years.",
         "quote": "sang in the church choir for twenty years"
@@ -285,6 +325,11 @@
       "F29"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
       {
         "id": "F23",
         "fact": "She went on a trip to Italy for her seventieth birthday.",
@@ -312,6 +357,11 @@
       "F30"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
       {
         "id": "F26",
         "fact": "Thomas died in 2010.",
@@ -369,6 +419,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Samuel Okafor.",
+        "quote": "his name was samuel okafor"
+      },
+      {
         "id": "F4",
         "fact": "He had two children.",
         "quote": "he had two kids"
@@ -415,6 +470,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Samuel Okafor.",
+        "quote": "his name was samuel okafor"
+      },
+      {
         "id": "F4",
         "fact": "He had two children.",
         "quote": "he had two kids"
@@ -461,6 +521,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Margaret Lindqvist.",
+        "quote": "her name was margaret lindqvist"
+      },
+      {
         "id": "F4",
         "fact": "She worked as a seamstress.",
         "quote": "she was a seamstress"
@@ -479,6 +544,11 @@
       "F6"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Margaret Lindqvist.",
+        "quote": "her name was margaret lindqvist"
+      },
       {
         "id": "F6",
         "fact": "She died in 2023 aged 84.",
@@ -521,6 +591,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Margaret Lindqvist.",
+        "quote": "her name was margaret lindqvist"
+      },
+      {
         "id": "F4",
         "fact": "She worked as a seamstress.",
         "quote": "she was a seamstress"
@@ -539,6 +614,11 @@
       "F6"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Margaret Lindqvist.",
+        "quote": "her name was margaret lindqvist"
+      },
       {
         "id": "F6",
         "fact": "She died in 2023 aged 84.",
@@ -582,6 +662,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Daniel Reyes.",
+        "quote": "his name was daniel reyes"
+      },
+      {
         "id": "F4",
         "fact": "He was studying to become a vet.",
         "quote": "he was studying to be a vet"
@@ -608,6 +693,11 @@
       "F11"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Daniel Reyes.",
+        "quote": "his name was daniel reyes"
+      },
       {
         "id": "F8",
         "fact": "He loved hiking in the Brecon Beacons.",
@@ -666,6 +756,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Daniel Reyes.",
+        "quote": "his name was daniel reyes"
+      },
+      {
         "id": "F4",
         "fact": "He was studying to become a vet.",
         "quote": "he was studying to be a vet"
@@ -692,6 +787,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Daniel Reyes.",
+        "quote": "his name was daniel reyes"
+      },
+      {
         "id": "F6",
         "fact": "He had a younger sister called Lucia.",
         "quote": "his little sister lucia"
@@ -716,6 +816,11 @@
       "F11"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Daniel Reyes.",
+        "quote": "his name was daniel reyes"
+      },
       {
         "id": "F10",
         "fact": "He died in a car accident in 2019.",
@@ -775,6 +880,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Harold Pembrook.",
+        "quote": "his name was harold pembrook"
+      },
+      {
         "id": "F6",
         "fact": "He married Joan in 1955.",
         "quote": "married joan in 1955"
@@ -794,6 +904,11 @@
       "F13"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Harold Pembrook.",
+        "quote": "his name was harold pembrook"
+      },
       {
         "id": "F11",
         "fact": "He handed the farm to his eldest son in 1996.",
@@ -853,6 +968,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Harold Pembrook.",
+        "quote": "his name was harold pembrook"
+      },
+      {
         "id": "F6",
         "fact": "He married Joan in 1955.",
         "quote": "married joan in 1955"
@@ -872,6 +992,11 @@
       "F9"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Harold Pembrook.",
+        "quote": "his name was harold pembrook"
+      },
       {
         "id": "F8",
         "fact": "He got up at five every morning to milk the cows.",
@@ -893,6 +1018,11 @@
       "F12"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Harold Pembrook.",
+        "quote": "his name was harold pembrook"
+      },
       {
         "id": "F10",
         "fact": "He was a churchwarden for twenty years.",
@@ -917,6 +1047,11 @@
       "F13"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Harold Pembrook.",
+        "quote": "his name was harold pembrook"
+      },
       {
         "id": "F13",
         "fact": "He died in 2021 at the age of 90.",
@@ -960,6 +1095,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Priya Nair.",
+        "quote": "her name was priya nair"
+      },
+      {
         "id": "F4",
         "fact": "She taught maths at a secondary school for 35 years.",
         "quote": "taught maths at the secondary school for 35 years"
@@ -987,6 +1127,11 @@
       "F13"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Priya Nair.",
+        "quote": "her name was priya nair"
+      },
       {
         "id": "F7",
         "fact": "She married Vikram in 1974.",
@@ -1050,6 +1195,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Priya Nair.",
+        "quote": "her name was priya nair"
+      },
+      {
         "id": "F4",
         "fact": "She taught maths at a secondary school for 35 years.",
         "quote": "taught maths at the secondary school for 35 years"
@@ -1075,6 +1225,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Priya Nair.",
+        "quote": "her name was priya nair"
+      },
+      {
         "id": "F7",
         "fact": "She married Vikram in 1974.",
         "quote": "married vikram in 1974"
@@ -1095,6 +1250,11 @@
       "F11"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Priya Nair.",
+        "quote": "her name was priya nair"
+      },
       {
         "id": "F9",
         "fact": "She loved cooking for big family gatherings.",
@@ -1120,6 +1280,11 @@
       "F13"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Priya Nair.",
+        "quote": "her name was priya nair"
+      },
       {
         "id": "F12",
         "fact": "She often said 'there is no such thing as being bad at maths'.",
@@ -1169,6 +1334,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Thomas Whitfield.",
+        "quote": "his name was thomas whitfield"
+      },
+      {
         "id": "F5",
         "fact": "He worked in a steelworks as a young man.",
         "quote": "worked at the steelworks when he was young"
@@ -1198,6 +1368,11 @@
       "F11"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Thomas Whitfield.",
+        "quote": "his name was thomas whitfield"
+      },
       {
         "id": "F9",
         "fact": "He built model railways in his loft.",
@@ -1246,6 +1421,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Thomas Whitfield.",
+        "quote": "his name was thomas whitfield"
+      },
+      {
         "id": "F4",
         "fact": "He was born in Sheffield in 1945.",
         "quote": "born in sheffield in 1945"
@@ -1271,6 +1451,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Thomas Whitfield.",
+        "quote": "his name was thomas whitfield"
+      },
+      {
         "id": "F7",
         "fact": "He married Brenda in 1968.",
         "quote": "married brenda in 1968"
@@ -1291,6 +1476,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was Thomas Whitfield.",
+        "quote": "his name was thomas whitfield"
+      },
+      {
         "id": "F9",
         "fact": "He built model railways in his loft.",
         "quote": "built model railways up in the loft"
@@ -1309,6 +1499,11 @@
       "F11"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Thomas Whitfield.",
+        "quote": "his name was thomas whitfield"
+      },
       {
         "id": "F11",
         "fact": "He died in 2020 aged 75.",
@@ -1353,6 +1548,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Ada Mensah.",
+        "quote": "her name was ada mensah"
+      },
+      {
         "id": "F4",
         "fact": "She came to London in 1961 to train as a nurse.",
         "quote": "came to london in 1961 to train as a nurse"
@@ -1384,6 +1584,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Ada Mensah.",
+        "quote": "her name was ada mensah"
+      },
+      {
         "id": "F8",
         "fact": "She married Kofi in 1965.",
         "quote": "married kofi in 1965"
@@ -1410,6 +1615,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Ada Mensah.",
+        "quote": "her name was ada mensah"
+      },
+      {
         "id": "F11",
         "fact": "She lived in Peckham for over fifty years.",
         "quote": "lived in peckham for over fifty years"
@@ -1435,6 +1645,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Ada Mensah.",
+        "quote": "her name was ada mensah"
+      },
+      {
         "id": "F14",
         "fact": "She made jollof rice for every family celebration.",
         "quote": "jollof rice at every party"
@@ -1455,6 +1670,11 @@
       "F18"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Ada Mensah.",
+        "quote": "her name was ada mensah"
+      },
       {
         "id": "F16",
         "fact": "She retired in 2002.",
@@ -1482,6 +1702,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Ada Mensah.",
+        "quote": "her name was ada mensah"
+      },
+      {
         "id": "F19",
         "fact": "She loved listening to highlife music.",
         "quote": "loved her highlife music"
@@ -1505,6 +1730,11 @@
       "F22"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Ada Mensah.",
+        "quote": "her name was ada mensah"
+      },
       {
         "id": "F22",
         "fact": "She died in 2024 at the age of 84.",
@@ -1549,6 +1779,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was George Tanaka.",
+        "quote": "his name was george tanaka"
+      },
+      {
         "id": "F4",
         "fact": "He designed bridges for a living.",
         "quote": "he designed bridges"
@@ -1580,6 +1815,11 @@
       "F11"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was George Tanaka.",
+        "quote": "his name was george tanaka"
+      },
       {
         "id": "F6",
         "fact": "He married Sarah in 1985.",
@@ -1638,6 +1878,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was George Tanaka.",
+        "quote": "his name was george tanaka"
+      },
+      {
         "id": "F4",
         "fact": "He designed bridges for a living.",
         "quote": "he designed bridges"
@@ -1663,6 +1908,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "His name was George Tanaka.",
+        "quote": "his name was george tanaka"
+      },
+      {
         "id": "F6",
         "fact": "He married Sarah in 1985.",
         "quote": "married sarah in 1985"
@@ -1683,6 +1933,11 @@
       "F11"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was George Tanaka.",
+        "quote": "his name was george tanaka"
+      },
       {
         "id": "F8",
         "fact": "He grew bonsai trees.",
@@ -1736,6 +1991,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Rose Callaghan.",
+        "quote": "her name was rose callaghan"
+      },
+      {
         "id": "F4",
         "fact": "She ran a pub called The Anchor with her husband Patrick.",
         "quote": "ran the anchor with patrick"
@@ -1759,6 +2019,11 @@
       "F14"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Rose Callaghan.",
+        "quote": "her name was rose callaghan"
+      },
       {
         "id": "F14",
         "fact": "She died in 2025 at the age of 100.",
@@ -1803,6 +2068,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Rose Callaghan.",
+        "quote": "her name was rose callaghan"
+      },
+      {
         "id": "F4",
         "fact": "She ran a pub called The Anchor with her husband Patrick.",
         "quote": "ran the anchor with patrick"
@@ -1834,6 +2104,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Rose Callaghan.",
+        "quote": "her name was rose callaghan"
+      },
+      {
         "id": "F7",
         "fact": "She had five children.",
         "quote": "she had five kids"
@@ -1859,6 +2134,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Rose Callaghan.",
+        "quote": "her name was rose callaghan"
+      },
+      {
         "id": "F10",
         "fact": "Patrick died in 1990.",
         "quote": "patrick died in 1990"
@@ -1878,6 +2158,11 @@
     ],
     "facts": [
       {
+        "id": "F1",
+        "fact": "Her name was Rose Callaghan.",
+        "quote": "her name was rose callaghan"
+      },
+      {
         "id": "F12",
         "fact": "She said 'never trust a man who doesn't finish his pint'.",
         "quote": "never trust a man who doesn't finish his pint"
@@ -1891,6 +2176,11 @@
       "F14"
     ],
     "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Rose Callaghan.",
+        "quote": "her name was rose callaghan"
+      },
       {
         "id": "F14",
         "fact": "She died in 2025 at the age of 100.",
