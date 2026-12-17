@@ -437,127 +437,6 @@
     "label": "supported"
   },
   {
-    "text": "Samuel Okafor drove buses for thirty years and supported Leyton Orient.",
-    "fact_ids": [
-      "F1",
-      "F2",
-      "F3"
-    ],
-    "facts": [
-      {
-        "id": "F1",
-        "fact": "His name was Samuel Okafor.",
-        "quote": "his name was samuel okafor"
-      },
-      {
-        "id": "F2",
-        "fact": "He was a bus driver for thirty years.",
-        "quote": "drove the buses for thirty years"
-      },
-      {
-        "id": "F3",
-        "fact": "He supported Leyton Orient.",
-        "quote": "he supported leyton orient"
-      }
-    ],
-    "label": "supported"
-  },
-  {
-    "text": "He had two children and died in 2024.",
-    "fact_ids": [
-      "F4",
-      "F5"
-    ],
-    "facts": [
-      {
-        "id": "F1",
-        "fact": "His name was Samuel Okafor.",
-        "quote": "his name was samuel okafor"
-      },
-      {
-        "id": "F4",
-        "fact": "He had two children.",
-        "quote": "he had two kids"
-      },
-      {
-        "id": "F5",
-        "fact": "He died in 2024.",
-        "quote": "he died in 2024"
-      }
-    ],
-    "label": "supported"
-  },
-  {
-    "text": "Margaret Lindqvist was born in Sweden and moved to Leeds in 1962.",
-    "fact_ids": [
-      "F1",
-      "F2",
-      "F3"
-    ],
-    "facts": [
-      {
-        "id": "F1",
-        "fact": "Her name was Margaret Lindqvist.",
-        "quote": "her name was margaret lindqvist"
-      },
-      {
-        "id": "F2",
-        "fact": "She was born in Sweden.",
-        "quote": "she was born in sweden"
-      },
-      {
-        "id": "F3",
-        "fact": "She moved to Leeds in 1962.",
-        "quote": "moved to leeds in 1962"
-      }
-    ],
-    "label": "supported"
-  },
-  {
-    "text": "She worked as a seamstress and sang in the church choir.",
-    "fact_ids": [
-      "F4",
-      "F5"
-    ],
-    "facts": [
-      {
-        "id": "F1",
-        "fact": "Her name was Margaret Lindqvist.",
-        "quote": "her name was margaret lindqvist"
-      },
-      {
-        "id": "F4",
-        "fact": "She worked as a seamstress.",
-        "quote": "she was a seamstress"
-      },
-      {
-        "id": "F5",
-        "fact": "She sang in the church choir.",
-        "quote": "sang in the church choir"
-      }
-    ],
-    "label": "supported"
-  },
-  {
-    "text": "She died in 2023 at the age of 84.",
-    "fact_ids": [
-      "F6"
-    ],
-    "facts": [
-      {
-        "id": "F1",
-        "fact": "Her name was Margaret Lindqvist.",
-        "quote": "her name was margaret lindqvist"
-      },
-      {
-        "id": "F6",
-        "fact": "She died in 2023 aged 84.",
-        "quote": "she passed in 2023, she was 84"
-      }
-    ],
-    "label": "supported"
-  },
-  {
     "text": "Margaret Lindqvist was born in Sweden and moved to Leeds in 1962.",
     "fact_ids": [
       "F1",
@@ -717,32 +596,6 @@
         "id": "F11",
         "fact": "He was 23 when he died.",
         "quote": "he was only 23"
-      }
-    ],
-    "label": "supported"
-  },
-  {
-    "text": "Daniel Reyes was born in 1996 and grew up in Bristol.",
-    "fact_ids": [
-      "F1",
-      "F2",
-      "F3"
-    ],
-    "facts": [
-      {
-        "id": "F1",
-        "fact": "His name was Daniel Reyes.",
-        "quote": "his name was daniel reyes"
-      },
-      {
-        "id": "F2",
-        "fact": "He was born in 1996.",
-        "quote": "he was born in 1996"
-      },
-      {
-        "id": "F3",
-        "fact": "He grew up in Bristol.",
-        "quote": "he grew up in bristol"
       }
     ],
     "label": "supported"
@@ -956,31 +809,6 @@
         "id": "F5",
         "fact": "He kept about sixty cows.",
         "quote": "about sixty cows"
-      }
-    ],
-    "label": "supported"
-  },
-  {
-    "text": "He married Joan in 1955, and they had three sons.",
-    "fact_ids": [
-      "F6",
-      "F7"
-    ],
-    "facts": [
-      {
-        "id": "F1",
-        "fact": "His name was Harold Pembrook.",
-        "quote": "his name was harold pembrook"
-      },
-      {
-        "id": "F6",
-        "fact": "He married Joan in 1955.",
-        "quote": "married joan in 1955"
-      },
-      {
-        "id": "F7",
-        "fact": "He and Joan had three sons.",
-        "quote": "they had three boys"
       }
     ],
     "label": "supported"
@@ -1844,32 +1672,6 @@
     "label": "unsupported"
   },
   {
-    "text": "George Tanaka was born in Manchester in 1958 and studied engineering at university.",
-    "fact_ids": [
-      "F1",
-      "F2",
-      "F3"
-    ],
-    "facts": [
-      {
-        "id": "F1",
-        "fact": "His name was George Tanaka.",
-        "quote": "his name was george tanaka"
-      },
-      {
-        "id": "F2",
-        "fact": "He was born in Manchester in 1958.",
-        "quote": "born in manchester in 1958"
-      },
-      {
-        "id": "F3",
-        "fact": "He studied engineering at university.",
-        "quote": "studied engineering at uni"
-      }
-    ],
-    "label": "supported"
-  },
-  {
     "text": "He was a quiet, patient man who designed bridges for a living and cycled to work every day.",
     "fact_ids": [
       "F4",
@@ -2033,32 +1835,6 @@
     "label": "supported"
   },
   {
-    "text": "Rose Callaghan was born in Dublin in 1925 and moved to Liverpool after the war.",
-    "fact_ids": [
-      "F1",
-      "F2",
-      "F3"
-    ],
-    "facts": [
-      {
-        "id": "F1",
-        "fact": "Her name was Rose Callaghan.",
-        "quote": "her name was rose callaghan"
-      },
-      {
-        "id": "F2",
-        "fact": "She was born in Dublin in 1925.",
-        "quote": "born in dublin in 1925"
-      },
-      {
-        "id": "F3",
-        "fact": "She moved to Liverpool after the war.",
-        "quote": "moved to liverpool after the war"
-      }
-    ],
-    "label": "supported"
-  },
-  {
     "text": "With her husband Patrick, she ran The Anchor for forty years, knew every regular by name, and was famous for her stories about old Liverpool.",
     "fact_ids": [
       "F4",
@@ -2188,5 +1964,130 @@
       }
     ],
     "label": "supported"
+  },
+  {
+    "text": "Eleanor Marsh was born in 1945 and grew up in Scotland.",
+    "fact_ids": [
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Eleanor Marsh.",
+        "quote": "her name was eleanor marsh"
+      },
+      {
+        "id": "F2",
+        "fact": "Eleanor was born in 1938.",
+        "quote": "she was born in 1938"
+      },
+      {
+        "id": "F3",
+        "fact": "She grew up in a small fishing town in Cornwall.",
+        "quote": "grew up in a little fishing town in cornwall"
+      }
+    ],
+    "label": "unsupported"
+  },
+  {
+    "text": "Samuel Okafor was a professional footballer who played for Leyton Orient.",
+    "fact_ids": [
+      "F2",
+      "F3"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Samuel Okafor.",
+        "quote": "his name was samuel okafor"
+      },
+      {
+        "id": "F2",
+        "fact": "He was a bus driver for thirty years.",
+        "quote": "drove the buses for thirty years"
+      },
+      {
+        "id": "F3",
+        "fact": "He supported Leyton Orient.",
+        "quote": "he supported leyton orient"
+      }
+    ],
+    "label": "unsupported"
+  },
+  {
+    "text": "Daniel Reyes qualified as a vet in 2018 and opened his own practice in Cardiff.",
+    "fact_ids": [
+      "F4"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Daniel Reyes.",
+        "quote": "his name was daniel reyes"
+      },
+      {
+        "id": "F4",
+        "fact": "He was studying to become a vet.",
+        "quote": "he was studying to be a vet"
+      }
+    ],
+    "label": "unsupported"
+  },
+  {
+    "text": "Harold Pembrook sold the family farm in 1980 and moved to the seaside with Joan.",
+    "fact_ids": [
+      "F3",
+      "F6",
+      "F11"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "His name was Harold Pembrook.",
+        "quote": "his name was harold pembrook"
+      },
+      {
+        "id": "F3",
+        "fact": "He ran a dairy farm in Shropshire.",
+        "quote": "ran a dairy farm in shropshire"
+      },
+      {
+        "id": "F6",
+        "fact": "He married Joan in 1955.",
+        "quote": "married joan in 1955"
+      },
+      {
+        "id": "F11",
+        "fact": "He handed the farm to his eldest son in 1996.",
+        "quote": "handed the farm to our eldest in 1996"
+      }
+    ],
+    "label": "unsupported"
+  },
+  {
+    "text": "Rose Callaghan never had children and rarely spoke to the pub's customers.",
+    "fact_ids": [
+      "F6",
+      "F7"
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Her name was Rose Callaghan.",
+        "quote": "her name was rose callaghan"
+      },
+      {
+        "id": "F6",
+        "fact": "She knew every regular by name.",
+        "quote": "knew every regular by name"
+      },
+      {
+        "id": "F7",
+        "fact": "She had five children.",
+        "quote": "she had five kids"
+      }
+    ],
+    "label": "unsupported"
   }
 ]
