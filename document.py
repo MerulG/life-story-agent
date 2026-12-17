@@ -15,11 +15,23 @@ def read_document(path):
     text = " ".join(text.split())
     return text
 
+def chunk_text(text, chunk_size=500, overlap=100):
+    chunks=[]
+    step=0
+    while step< len(text):
+        chunks.append(text[step:step+chunk_size])
+        if step+chunk_size>= len(text):
+            break
+        step += chunk_size-overlap
+    return chunks
+
 if __name__ == "__main__":
     for file in Path(__file__).parent.iterdir():
         try:
             file_text = read_document(file)
+            file_chunks = chunk_text(file_text)
         except ValueError:
             continue
         print(len(file_text))
         print(file_text[:100])
+        print(len(file_chunks))
