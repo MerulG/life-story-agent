@@ -1,6 +1,8 @@
 from pathlib import Path
 from pypdf import PdfReader
 from docx import Document
+from llm import EMBED_MODEL, CLIENT
+import numpy as np
 
 def read_document(path):
     path_suffix = Path(path).suffix
@@ -25,13 +27,30 @@ def chunk_text(text, chunk_size=500, overlap=100):
         step += chunk_size-overlap
     return chunks
 
+def embed(texts):
+    embeddings=[]
+    response = CLIENT.embeddings.create(model=EMBED_MODEL, input=texts)
+    for item in response.data:
+        embeddings.append(item.embedding)
+    return np.array(embeddings)
+
+def search(question, file_chunks, file_embeddings, k=2):
+    query = embed([question])[0]
+    cosine_similarity=[]
+    for embedding in file_embeddings:
+        similarity = np.dot(query, embedding) / (np.linalg.norm(query) * np.linalg.norm(embedding))
+        cosine_similarity.append(similarity)
+    sorted_positions = np.argsort(cosine_similarity)[::-1][:k]
+    return [file_chunks[i] for i in sorted_positions]
+
+
 if __name__ == "__main__":
     for file in Path(__file__).parent.iterdir():
         try:
             file_text = read_document(file)
             file_chunks = chunk_text(file_text)
+            file_embeddings = embed(file_chunks)
         except ValueError:
             continue
-        print(len(file_text))
-        print(file_text[:100])
-        print(len(file_chunks))
+        print(f"file:{file.name}")
+        print(search("What did she do for work?",file_chunks,file_embeddings))
