@@ -1,8 +1,10 @@
+import json
 from pathlib import Path
+from pydantic import BaseModel
 from pypdf import PdfReader
 from docx import Document
-from llm import EMBED_MODEL, CLIENT
-import numpy as np
+from llm import call_llm
+from tools import SaveFact
 
 def read_document(path):
     path_suffix = Path(path).suffix
@@ -17,40 +19,42 @@ def read_document(path):
     text = " ".join(text.split())
     return text
 
-def chunk_text(text, chunk_size=500, overlap=100):
-    chunks=[]
-    step=0
-    while step< len(text):
-        chunks.append(text[step:step+chunk_size])
-        if step+chunk_size>= len(text):
-            break
-        step += chunk_size-overlap
-    return chunks
+class ExtractedFacts(BaseModel):
+    save_facts:list[SaveFact]
 
-def embed(texts):
-    embeddings=[]
-    response = CLIENT.embeddings.create(model=EMBED_MODEL, input=texts)
-    for item in response.data:
-        embeddings.append(item.embedding)
-    return np.array(embeddings)
+prompt="""
+Extract facts about the person who has died from this content, one fact per item, with the quote copied word for word from the text.
+Make sure the facts include enough information to make sense on their own.
+Only save facts about the person who died. If a fact involves someone else, write it in relation to the person who has died.
+Write them in the third person about the person who had died, eg) 'he/she/they had a dog', 'he/she/they loved to go on walks with the dog'
+One detail per fact, keep each fact short, and include every detail about the person in the text.
+Content:
+"""
 
-def search(question, file_chunks, file_embeddings, k=2):
-    query = embed([question])[0]
-    cosine_similarity=[]
-    for embedding in file_embeddings:
-        similarity = np.dot(query, embedding) / (np.linalg.norm(query) * np.linalg.norm(embedding))
-        cosine_similarity.append(similarity)
-    sorted_positions = np.argsort(cosine_similarity)[::-1][:k]
-    return [file_chunks[i] for i in sorted_positions]
+def extract_facts(text):
+    facts=[]
+    messages = [
+        {"role":"user","content":prompt+text},
+    ]
+    response = call_llm(messages=messages,llm_format=ExtractedFacts)
+    response_facts = response.choices[0].message.parsed
+    if response_facts is None:
+        return facts
 
+    for fact in response_facts.save_facts:
+        if fact.quote.strip() in text:
+            facts.append({"fact":fact.fact,"quote":fact.quote.strip()})
+        else:
+            print(f"[REJECTED] quote:{fact.quote}")
+    return facts
 
 if __name__ == "__main__":
-    for file in Path(__file__).parent.iterdir():
-        try:
-            file_text = read_document(file)
-            file_chunks = chunk_text(file_text)
-            file_embeddings = embed(file_chunks)
-        except ValueError:
-            continue
-        print(f"file:{file.name}")
-        print(search("What did she do for work?",file_chunks,file_embeddings))
+    DOCUMENT_FACTS_PATH = Path(__file__).parent / "document_facts.json"
+    test_path=Path(__file__).parent/"eulogy.pdf"
+    print(test_path)
+    file_text = read_document(test_path)
+    facts = extract_facts(file_text)
+
+    print(len(facts))
+    with open(DOCUMENT_FACTS_PATH, "w",encoding="utf-8") as f:
+        json.dump(facts, f, indent=2, ensure_ascii=False)
