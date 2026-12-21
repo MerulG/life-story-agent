@@ -97,8 +97,8 @@ def write_biography(facts, word_limit, max_attempt=3):
     return draft
 
 if __name__ == "__main__":
-    facts = load_facts(facts_path)
+    test_facts = load_facts(facts_path)
     print("50 word limit:")
-    print(write_biography(facts, 50))
+    print(write_biography(test_facts, 50))
     print("500 word limit:")
-    print(write_biography(facts, 500))
+    print(write_biography(test_facts, 500))
