@@ -1,10 +1,6 @@
 import json
 from pydantic import BaseModel, Field
 
-class AskQuestion(BaseModel):
-    """ask a question to the user, one gentle, open question at a time, about the person who has died."""
-    question:str = Field(description="question to ask the user")
-
 class SaveFact(BaseModel):
     """save a fact that the user has provided, one fact per call,
     only about the person who died, and only something the user actually said.
@@ -27,8 +23,7 @@ def make_tool(name, model_class):
     }
     return {"type":"function","function":json}
 
-TOOLS = [make_tool("ask_question", AskQuestion),
-         make_tool("save_fact",SaveFact),
+TOOLS = [make_tool("save_fact",SaveFact),
          make_tool("finish_interview",FinishInterview)]
 
 if __name__ == "__main__":

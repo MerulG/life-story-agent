@@ -1,4 +1,4 @@
-from pydantic import ValidationError
+from pydantic import ValidationError, BaseModel
 import facts
 import llm
 import tools
@@ -6,87 +6,98 @@ import tools
 SYSTEM_PROMPT = """
 You are a life story creation agent.
 Interview the user to get information in order to create a biography for a memorial.
-Be gentle, ask one question at a time using ask_question.
-Call save_fact when you have enough relevant information to save something useful and call finish_interview when done.
+Be gentle, Ask one question per reply.
+
+Call save_fact when you have enough relevant information to save something useful.
 Names, dates, places, jobs and family members are always worth saving, even in short answers.
 Only call save_fact for something the user actually told you about the person.
-If there are several facts in a user's answer, call save_fact multiple times
-If an answer has no new fact, don't call save_fact
+When you save facts, call the tools without writing any text, then ask your next question in the following reply.
+If there are several facts in a user's answer, call save_fact multiple times.
+If an answer has no new fact, don't call save_fact.
+
+Only when the user says they want to stop, or when there's enough for a biography call finish_interview. 
+The interview should never finish while a question is waiting for an answer.
 """
 
-def ask_question(args, answers):
-    print(args.question)
-    answer = input()
-    if answer.strip() == "":
-        return "User has entered an empty message - prompt them to try again"
-    answers.append(answer)
-    return answer
+class InterviewState(BaseModel):
+    messages:list[dict] = []
+    answers:list[str] = []
+    facts:list[dict] = []
+    finished: bool = False
 
 def finish_interview(args):
     print(f"[LOG] finish reason:{args.reason}")
-    print("Thanks for using the biography creation tool, bye!")
+    print("Thank you for using the biography creation tool.")
     return "End interview"
 
-def handle_tool_call(message, answers, interview_facts):
-    finished=False
+def handle_tool_call(message, state):
     responses=[]
     for tool_call in message.tool_calls:
-        if tool_call.function.name == "ask_question":
-            print(f"[TOOL] calling ask_question tool: {tool_call.function.arguments}")
-            try:
-                args = tools.AskQuestion.model_validate_json(tool_call.function.arguments)
-                result = ask_question(args, answers)
-            except ValidationError as e:
-                result = f"incorrect arguments passed for {tool_call.function.name}, : {e}"
-
-        elif tool_call.function.name == "finish_interview":
+        if tool_call.function.name == "finish_interview":
             print(f"[TOOL] calling finish_interview tool: {tool_call.function.arguments}")
-            try:
-                args = tools.FinishInterview.model_validate_json(tool_call.function.arguments)
-                result = finish_interview(args)
-                finished=True
-            except ValidationError as e:
-                result = f"incorrect arguments passed for {tool_call.function.name}, : {e}"
+            if len(state.answers) == 0:
+                result = "Ask a question before finishing the interview"
+            else:
+                try:
+                    args = tools.FinishInterview.model_validate_json(tool_call.function.arguments)
+                    result = finish_interview(args)
+                    state.finished=True
+                except ValidationError as e:
+                    result = f"incorrect arguments passed for {tool_call.function.name}, : {e}"
 
         elif tool_call.function.name == "save_fact":
             print(f"[TOOL] calling save_fact tool: {tool_call.function.arguments}")
             try:
                 args = tools.SaveFact.model_validate_json(tool_call.function.arguments)
-                result = facts.save_fact(args, answers, interview_facts)
+                result = facts.save_fact(args, state.answers, state.facts)
             except ValidationError as e:
                 result = f"incorrect arguments passed for {tool_call.function.name}, : {e}"
         else:
             result = f"Tool: {tool_call.function.name} not found"
         print(f"[TOOL] result: {result}")
         responses.append({"role":"tool","content":result,"tool_call_id":tool_call.id})
-    return responses, finished
+    return responses
+
+def take_turn(state, answer=None):
+    if len(state.messages) == 0:
+        state.messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": "please start the interview, greet the user and briefly explain how the "
+                                        "interview works, mention that they can talk about something else at any time"}
+        ]
+    else:
+        state.messages.append({"role": "user", "content":answer})
+        state.answers.append(answer)
+
+    step=0
+    while step<10:
+        step+=1
+        response = llm.call_llm(state.messages,tools=tools.TOOLS)
+        llm_response_message = response.choices[0].message
+        state.messages.append(llm_response_message.model_dump(exclude_none=True))
+        if not llm_response_message.tool_calls:
+            return llm_response_message.content
+        else:
+            tool_responses = handle_tool_call(llm_response_message, state)
+            state.messages.extend(tool_responses)
+            if state.finished:
+                return None
+    raise RuntimeError("An error occurred: maximum attempts reached")
+
 
 def run_interview():
-    saved_answers=[]
-    saved_facts=[]
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": "please start the interview, greet the user and briefly explain how the interview works"
-                                    "mention that they can talk about something else at any time"}
-    ]
-    response = llm.call_llm(messages, tools.TOOLS)
-
-    step = 0
-    while step<50:
-        step+=1
-        llm_request = response.choices[0].message
-        messages.append(llm_request)
-        if not llm_request.tool_calls:
-            print(f"[LOG] {llm_request.content}")
-            messages.append({"role": "user", "content": "please use ask_question to interview the user"})
-            response = llm.call_llm(messages, tools.TOOLS)
+    interview_state = InterviewState()
+    question = take_turn(interview_state)
+    interview_state = InterviewState.model_validate_json(interview_state.model_dump_json())
+    while not interview_state.finished:
+        print(question)
+        answer = input()
+        if len(answer.strip()) == 0:
             continue
-
-        tool_responses, is_finished = handle_tool_call(llm_request, saved_answers, saved_facts)
-        if is_finished == True:
-            break
-        messages.extend(tool_responses)
-        response = llm.call_llm(messages, tools.TOOLS)
+        else:
+            question = take_turn(interview_state, answer)
+            interview_state = InterviewState.model_validate_json(interview_state.model_dump_json())
+    facts.write_facts_file(interview_state.facts)
 
 if __name__ == "__main__":
     run_interview()
