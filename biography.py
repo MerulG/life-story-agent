@@ -15,14 +15,17 @@ class Draft(BaseModel):
     """a draft of the biography"""
     sentences:List[Sentence] = Field(description="a list of sentences that make up the draft")
 
-def load_facts(path):
+def number_facts(raw_facts):
     facts=[]
-    retrieved_facts = json.loads(path.read_text(encoding="utf-8"))
     i=1
-    for fact in retrieved_facts:
+    for fact in raw_facts:
         facts.append({"id":"F"+str(i),"fact":fact["fact"],"quote":fact["quote"]})
         i+=1
     return facts
+
+def load_facts(path):
+    retrieved_facts = json.loads(path.read_text(encoding="utf-8"))
+    return number_facts(retrieved_facts)
 
 def format_facts(facts):
     formatted_facts = "\n\n".join(f"{fact["id"] } fact:{fact["fact"]} quote:'{fact["quote"]}'" for fact in facts)

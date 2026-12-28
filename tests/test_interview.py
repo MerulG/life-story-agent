@@ -1,0 +1,52 @@
+from types import SimpleNamespace
+import pytest
+from openai.types.chat import ChatCompletionMessage
+import interview
+from interview import InterviewState, take_turn
+
+def fake_response(content=None, tool_calls=None):
+    message = ChatCompletionMessage.model_validate({"role": "assistant", "content": content, "tool_calls": tool_calls})
+    return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+def tool_call(name, arguments, call_id="call_1"):
+    return {"id": call_id, "type": "function", "function": {"name": name, "arguments": arguments}}
+
+def fake_llm(monkeypatch, responses):
+    calls = []
+    def fake_call_llm(*args, **kwargs):
+        calls.append(args)
+        return responses[min(len(calls), len(responses)) - 1]
+    monkeypatch.setattr(interview.llm, "call_llm", fake_call_llm)
+    return calls
+
+def test_take_turn_saves_fact_then_returns_next_question(monkeypatch):
+    fake_llm(monkeypatch, [
+        fake_response(tool_calls=[tool_call("save_fact", '{"fact": "she was a nurse in Bristol", "quote": "a nurse in Bristol"}')]),
+        fake_response(content="What did she enjoy doing?"),
+    ])
+    state = InterviewState(messages=[{"role": "system", "content": "interview"}])
+    question = take_turn(state, "My mum Eleanor was a nurse in Bristol.")
+    assert question == "What did she enjoy doing?"
+    assert state.facts == [{"fact": "she was a nurse in Bristol", "quote": "a nurse in Bristol"}]
+    assert state.answers == ["My mum Eleanor was a nurse in Bristol."]
+
+def test_take_turn_refuses_finish_with_no_answers(monkeypatch):
+    fake_llm(monkeypatch, [
+        fake_response(tool_calls=[tool_call("finish_interview", '{"reason": "done"}')]),
+        fake_response(content="What was their name?"),
+    ])
+    state = InterviewState()
+    question = take_turn(state)
+    assert question == "What was their name?"
+    assert state.finished is False
+    tool_messages = [message for message in state.messages if message["role"] == "tool"]
+    assert tool_messages[0]["content"] == "Ask a question before finishing the interview"
+
+def test_take_turn_raises_after_ten_calls_with_no_question(monkeypatch):
+    calls = fake_llm(monkeypatch, [
+        fake_response(tool_calls=[tool_call("save_fact", '{"fact": "she was a pilot", "quote": "flew planes"}')]),
+    ])
+    state = InterviewState(messages=[{"role": "system", "content": "interview"}])
+    with pytest.raises(RuntimeError):
+        take_turn(state, "She was a nurse.")
+    assert len(calls) == 10
