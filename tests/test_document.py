@@ -32,3 +32,11 @@ def test_extract_facts_drops_fact_with_quote_not_in_text(monkeypatch):
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(parsed=parsed))])
     monkeypatch.setattr(document, "call_llm", fake_call_llm)
     assert extract_facts(text) == [{"fact": "she taught piano for thirty years", "quote": "taught piano for thirty years"}]
+
+def test_extract_facts_keeps_quote_across_line_break(monkeypatch):
+    text = "Ruth Ellison worked as\na nurse."
+    parsed = ExtractedFacts(save_facts=[SaveFact(fact="she was a nurse", quote="worked as a nurse")])
+    def fake_call_llm(**kwargs):
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(parsed=parsed))])
+    monkeypatch.setattr(document, "call_llm", fake_call_llm)
+    assert extract_facts(text) == [{"fact": "she was a nurse", "quote": "worked as a nurse"}]

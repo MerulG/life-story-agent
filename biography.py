@@ -13,7 +13,7 @@ class Sentence(BaseModel):
 
 class Draft(BaseModel):
     """a draft of the biography"""
-    sentences:List[Sentence] = Field(description="a list of sentences that make up the draft")
+    sentences:List[Sentence] = Field(description="a list of sentences that make up the draft",min_length=1)
 
 def number_facts(raw_facts):
     facts=[]

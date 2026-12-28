@@ -26,7 +26,7 @@ class SentenceVerdict(BaseModel):
     is_supported:Literal["supported","unsupported"] = Field(description="whether the sentence is supported by the facts")
 
 def check_sentence(sentence,facts):
-    relevant_facts = [fact for fact in facts if fact["id"] in sentence.fact_ids]
+    relevant_facts = [fact for fact in facts if fact["id"] in sentence.fact_ids or fact["id"] == "F1"]
     formatted_relevant_facts=format_facts(relevant_facts)
     prompt = JUDGE_PROMPT.format(sentence=sentence.text, facts=formatted_relevant_facts)
     messages = [

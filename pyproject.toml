@@ -2,7 +2,7 @@
 name = "life-story-agent"
 version = "0.1.0"
 description = "An AI interviewer that turns a family's memories into a fact-checked biography"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.169.1",
     "numpy>=2.4.6",

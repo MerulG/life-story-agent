@@ -77,7 +77,7 @@ def test_biography_returns_502_when_write_biography_fails(monkeypatch):
 
 def test_check_returns_null_verdict_when_sentence_cannot_be_checked(monkeypatch):
     def fake_call_llm(**kwargs):
-        if "Bristol" in kwargs["messages"][0]["content"]:
+        if "sentence=Eleanor Marsh was born in Bristol." in kwargs["messages"][0]["content"]:
             verdict = SentenceVerdict(reason="matches F1", is_supported="supported")
             return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(parsed=verdict))])
         raise RuntimeError("connection lost")
@@ -90,3 +90,7 @@ def test_check_returns_null_verdict_when_sentence_cannot_be_checked(monkeypatch)
     assert body["passed"] is False
     assert body["verdicts"][0]["is_supported"] == "supported"
     assert body["verdicts"][1] is None
+
+def test_check_rejects_draft_with_no_sentences():
+    response = client.post("/check", json={"facts": FACTS, "draft": {"sentences": []}})
+    assert response.status_code == 422

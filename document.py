@@ -32,6 +32,7 @@ Content:
 """
 
 def extract_facts(text):
+    text = " ".join(text.split())
     facts=[]
     messages = [
         {"role":"user","content":prompt+text},
