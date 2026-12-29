@@ -39,7 +39,7 @@ def check_sentence(sentence,facts):
             print("[ERROR] parsed verdict is None")
             return None
     except Exception as e:
-        print(f"[ERROR] {e}")
+        print(f"[ERROR] {type(e).__name__}")
         return None
     return sentence_verdict
 

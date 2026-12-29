@@ -23,3 +23,12 @@ def test_check_sentence_returns_none_when_llm_fails(monkeypatch):
     facts = [{"id": "F1", "fact": "she was born in Bristol", "quote": "born in Bristol"}]
     sentence = Sentence(text="Eleanor Marsh was born in Bristol.", fact_ids=["F1"])
     assert check_sentence(sentence, facts) is None
+
+def test_check_sentence_logs_only_error_type(monkeypatch, capsys):
+    def fake_call_llm(**kwargs):
+        SentenceVerdict.model_validate_json('{"reason": "Eleanor was born in Bristol"}')
+    monkeypatch.setattr(checker, "call_llm", fake_call_llm)
+    facts = [{"id": "F1", "fact": "she was born in Bristol", "quote": "born in Bristol"}]
+    sentence = Sentence(text="Eleanor Marsh was born in Bristol.", fact_ids=["F1"])
+    assert check_sentence(sentence, facts) is None
+    assert capsys.readouterr().out == "[ERROR] ValidationError\n"

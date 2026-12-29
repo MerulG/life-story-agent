@@ -46,7 +46,7 @@ def extract_facts(text):
         if fact.quote.strip() in text:
             facts.append({"fact":fact.fact,"quote":fact.quote.strip()})
         else:
-            print(f"[REJECTED] quote:{fact.quote}")
+            print("[REJECTED] quote not found in the text")
     return facts
 
 if __name__ == "__main__":

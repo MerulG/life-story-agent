@@ -27,6 +27,14 @@ cp .env.example .env
 
 Then open `.env` and add your API key. Don't put quotes around it.
 
+To run the API, you also need to set `LIFE_STORY_AGENT_TOKEN` in `.env` to a long random value. The API won't start while it's blank. This command makes one:
+
+```bash
+python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Only the API uses the token. The terminal commands below work without it.
+
 ## Try it in the terminal
 
 ```bash
@@ -54,7 +62,9 @@ docker build -t life-story-agent .
 docker run --rm -p 8000:8000 --env-file .env life-story-agent
 ```
 
-Then open http://127.0.0.1:8000/docs to try every endpoint in your browser.
+Then open http://127.0.0.1:8000/docs to try every endpoint in your browser. Click **Authorize** and paste your token first.
+
+Every endpoint except `GET /health` needs the token, sent as an `Authorization: Bearer <token>` header.
 
 | Endpoint | What you send | What you get back |
 |---|---|---|
@@ -66,10 +76,10 @@ Then open http://127.0.0.1:8000/docs to try every endpoint in your browser.
 
 ### Holding a conversation
 
-The API stores nothing between requests. To start an interview, send an empty body:
+The API stores nothing between requests. To start an interview, send an empty body, with your own token in place of `your-token-here`:
 
 ```bash
-curl -X POST http://127.0.0.1:8000/interview/turn -H "Content-Type: application/json" -d '{}'
+curl -X POST http://127.0.0.1:8000/interview/turn -H "Authorization: Bearer your-token-here" -H "Content-Type: application/json" -d '{}'
 ```
 
 The response contains a `question` and a `state`. To answer, send the same `state` back unchanged, with your answer next to it:
@@ -87,6 +97,7 @@ Send the facts to `/biography` and `/check` in the same order, because the draft
 
 ### Errors
 
+- **401:** the token is missing or wrong
 - **422:** something is wrong with the request, such as a blank answer
 - **502:** the request was fine but the AI model failed, so try again
 
@@ -147,6 +158,6 @@ A missed false sentence is worse than a false alarm. A false alarm costs the fam
 - The checker misses some subtle/on the fence errors, mostly to do with how a sentence reads, so the family's review still matters
 - A quote can prove only part of a fact
 - Only 7 of the 73 labelled sentences are false, so the "caught" score is rough
-- The API has no login, so it should sit behind your own backend and not be open to the internet
+- The API has one shared token and no user accounts, so only call it from a website's backend, never from a browser, where anyone could read the token
 
 All people, stories and documents in this repo are fictional.
