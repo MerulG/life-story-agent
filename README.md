@@ -1,10 +1,10 @@
 # Life Story Agent
 
-<!-- MERUL: OVERVIEW. 3 to 5 sentences.
-- Created for customers of visitmystory.com to aid in biography creation.
-- Main risks are hallucinations of fact about a person included in a memorial, a facts and quotes is created and used to check each setence of a biography.
-- The user has the final say on where an interview goes or finishes and is the last person to edit and accept the memorial.
--->
+An AI interviewer that helps families write a short biography of someone who has died. I built it for customers of [visitmystory.com](https://visitmystory.com).
+
+The main risk is the AI making something up about a real person. To prevent that, every fact is saved with an exact quote from the family, and every sentence of the biography is checked against those facts.
+
+The family stays in control. They decide where the interview goes and when it ends, and they edit and approve the final text. The AI never publishes anything.
 
 ## How it works
 
@@ -118,12 +118,9 @@ These make real API calls, so they cost a small amount.
 | Measure | Result |
 |---|---|
 | Within the word limit | 20/20 |
-| Sentences supported by the facts | 76/78 |
+| Sentences the checker marked as supported | 76/78 |
 | Drafts where every sentence passed | 18/20 |
 | Average tone, scored by an LLM judge | 4.6/5 |
-
-Here missed false sentences are worse than false alarms - they mean the llm has missed something that could not be true 
-in the memorial rather than flag something that is actually okay.
 
 **Checker:** compared with 73 sentences I labelled by hand
 
@@ -131,6 +128,8 @@ in the memorial rather than flag something that is actually okay.
 |---|---|
 | False sentences caught | 5/7 |
 | True sentences wrongly flagged | 1/66 |
+
+A missed false sentence is worse than a false alarm. A false alarm costs the family a minute to check, but a missed one could put something untrue in a memorial.
 
 ## Design decisions
 
@@ -148,6 +147,6 @@ in the memorial rather than flag something that is actually okay.
 - The checker misses some subtle/on the fence errors, mostly to do with how a sentence reads, so the family's review still matters
 - A quote can prove only part of a fact
 - Only 7 of the 73 labelled sentences are false, so the "caught" score is rough
-
+- The API has no login, so it should sit behind your own backend and not be open to the internet
 
 All people, stories and documents in this repo are fictional.
