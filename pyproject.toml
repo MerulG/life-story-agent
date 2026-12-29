@@ -5,7 +5,6 @@ description = "An AI interviewer that turns a family's memories into a fact-chec
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.169.1",
-    "numpy>=2.4.6",
     "openai>=1.109.1",
     "pydantic>=2.11.10",
     "pypdf>=7.4.1",
