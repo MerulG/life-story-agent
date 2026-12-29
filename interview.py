@@ -26,15 +26,14 @@ class InterviewState(BaseModel):
     finished: bool = False
 
 def finish_interview(args):
-    print(f"[LOG] finish reason:{args.reason}")
     print("Thank you for using the biography creation tool.")
     return "End interview"
 
 def handle_tool_call(message, state):
     responses=[]
     for tool_call in message.tool_calls:
+        outcome = "rejected"
         if tool_call.function.name == "finish_interview":
-            print(f"[TOOL] calling finish_interview tool: {tool_call.function.arguments}")
             if len(state.answers) == 0:
                 result = "Ask a question before finishing the interview"
             else:
@@ -42,24 +41,33 @@ def handle_tool_call(message, state):
                     args = tools.FinishInterview.model_validate_json(tool_call.function.arguments)
                     result = finish_interview(args)
                     state.finished=True
+                    outcome = "finished"
                 except ValidationError as e:
                     result = f"incorrect arguments passed for {tool_call.function.name}, : {e}"
 
         elif tool_call.function.name == "save_fact":
-            print(f"[TOOL] calling save_fact tool: {tool_call.function.arguments}")
             try:
                 args = tools.SaveFact.model_validate_json(tool_call.function.arguments)
                 result = facts.save_fact(args, state.answers, state.facts)
+                if result.startswith("saved fact"):
+                    outcome = "saved"
             except ValidationError as e:
                 result = f"incorrect arguments passed for {tool_call.function.name}, : {e}"
         else:
             result = f"Tool: {tool_call.function.name} not found"
-        print(f"[TOOL] result: {result}")
+        # only log fixed words, because the arguments, results and unknown tool names are written by the model
+        if tool_call.function.name in ("save_fact", "finish_interview"):
+            print(f"[TOOL] {tool_call.function.name}: {outcome}")
+        else:
+            print(f"[TOOL] unknown tool: {outcome}")
         responses.append({"role":"tool","content":result,"tool_call_id":tool_call.id})
     return responses
 
 def take_turn(state, answer=None):
+    available_tools = tools.TOOLS
     if len(state.messages) == 0:
+        # there is nothing to save or finish until the user has answered
+        available_tools = None
         state.messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": "please start the interview, greet the user and briefly explain how the "
@@ -72,8 +80,12 @@ def take_turn(state, answer=None):
     step=0
     while step<10:
         step+=1
-        response = llm.call_llm(state.messages,tools=tools.TOOLS)
+        response = llm.call_llm(state.messages,tools=available_tools)
         llm_response_message = response.choices[0].message
+        if not llm_response_message.tool_calls and (llm_response_message.content or "").strip() == "":
+            # never return a blank question, leave it out of the conversation and ask the model again
+            print("[LOG] blank reply, trying again")
+            continue
         state.messages.append(llm_response_message.model_dump(exclude_none=True))
         if not llm_response_message.tool_calls:
             return llm_response_message.content

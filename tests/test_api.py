@@ -1,13 +1,19 @@
+import runpy
+from pathlib import Path
 from types import SimpleNamespace
+import pytest
 from fastapi.testclient import TestClient
 from openai.types.chat import ChatCompletionMessage
 import api
 import checker
+import document
 import interview
 from biography import Draft, Sentence
 from checker import SentenceVerdict
 
-client = TestClient(api.app)
+TOKEN = "test-token-not-real"
+client = TestClient(api.app, headers={"Authorization": f"Bearer {TOKEN}"})
+client_without_token = TestClient(api.app)
 
 FACTS = [{"fact": "she was born in Bristol", "quote": "born in Bristol"},
          {"fact": "she was a nurse", "quote": "worked as a nurse"}]
@@ -94,3 +100,63 @@ def test_check_returns_null_verdict_when_sentence_cannot_be_checked(monkeypatch)
 def test_check_rejects_draft_with_no_sentences():
     response = client.post("/check", json={"facts": FACTS, "draft": {"sentences": []}})
     assert response.status_code == 422
+
+# valid requests, so that only the token can stop them reaching the AI
+POST_REQUESTS = [
+    ("/interview/turn", {}),
+    ("/extract-facts", {"text": "She was born in Bristol."}),
+    ("/biography", {"facts": FACTS, "word_limit": 50}),
+    ("/check", {"facts": FACTS, "draft": {"sentences": [{"text": "She was born in Bristol.", "fact_ids": ["F1"]}]}}),
+]
+
+@pytest.mark.parametrize("path, body", POST_REQUESTS)
+@pytest.mark.parametrize("headers", [
+    {},
+    {"Authorization": "Bearer wrong-token"},
+    {"Authorization": "Bearer wröng-token".encode("utf-8")},
+    {"Authorization": f"Basic {TOKEN}"},
+])
+def test_missing_or_wrong_token_returns_401_without_calling_ai(monkeypatch, capsys, path, body, headers):
+    calls = []
+    def fake_call_llm(*args, **kwargs):
+        calls.append(kwargs)
+        raise RuntimeError("the AI should not be called")
+    # interview.py and biography.py use llm.call_llm, the other two import call_llm directly
+    monkeypatch.setattr(interview.llm, "call_llm", fake_call_llm)
+    monkeypatch.setattr(document, "call_llm", fake_call_llm)
+    monkeypatch.setattr(checker, "call_llm", fake_call_llm)
+    response = client_without_token.post(path, json=body, headers=headers)
+    assert response.status_code == 401
+    assert calls == []
+    assert capsys.readouterr().out == ""
+
+def test_correct_token_works(monkeypatch):
+    fake_question(monkeypatch, "Hello, what was their name?")
+    response = client_without_token.post("/interview/turn", json={}, headers={"Authorization": f"Bearer {TOKEN}"})
+    assert response.status_code == 200
+    assert response.json()["question"] == "Hello, what was their name?"
+
+def test_health_works_without_token():
+    response = client_without_token.get("/health")
+    assert response.status_code == 200
+
+@pytest.mark.parametrize("token", [None, "", "   "])
+def test_api_refuses_to_start_without_token_setting(monkeypatch, token):
+    if token is None:
+        monkeypatch.delenv("LIFE_STORY_AGENT_TOKEN")
+    else:
+        monkeypatch.setenv("LIFE_STORY_AGENT_TOKEN", token)
+    # runs a fresh copy of api.py, so the one the other tests use isn't changed
+    with pytest.raises(RuntimeError, match="LIFE_STORY_AGENT_TOKEN is not set"):
+        runpy.run_path(str(Path(__file__).parent.parent / "api.py"))
+
+def test_extract_facts_returns_502_and_logs_no_text_when_ai_reply_is_badly_formed(monkeypatch, capsys):
+    def fake_call_llm(**kwargs):
+        document.ExtractedFacts.model_validate_json('{"save_facts": [{"fact": "she kept bees in Bristol"}]}')
+    monkeypatch.setattr(document, "call_llm", fake_call_llm)
+    response = client.post("/extract-facts", json={"text": "Ruth kept bees in Bristol."})
+    assert response.status_code == 502
+    assert response.json() == {"detail": "Could not extract facts, please try again"}
+    captured = capsys.readouterr()
+    assert captured.out == "[ERROR] ValidationError\n"
+    assert captured.err == ""
