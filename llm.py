@@ -9,6 +9,7 @@ LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai")
 if LLM_PROVIDER == "openai":
     CLIENT = OpenAI(max_retries=3)
     MODEL = "gpt-6-luna"
+    JUDGE_MODEL = "gpt-6.1-terra"
     INPUT_PRICE = 0.1  # dollars per 1 million tokens
     OUTPUT_PRICE = 0.5  # dollars per 1 million tokens
     EMBED_MODEL = "text-embedding-3-small"
@@ -16,6 +17,7 @@ if LLM_PROVIDER == "openai":
 elif LLM_PROVIDER == "ollama":
     CLIENT = OpenAI(base_url="http://127.0.0.1:11434/v1", api_key="ollama", max_retries=3)
     MODEL = "llama3.2"
+    JUDGE_MODEL = "llama3.2"
     INPUT_PRICE = 0  # dollars per 1 million tokens
     OUTPUT_PRICE = 0  # dollars per 1 million tokens
     EMBED_MODEL = "nomic-embed-text"

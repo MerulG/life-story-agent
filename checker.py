@@ -4,10 +4,10 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 from biography import format_facts, Sentence, load_facts, Draft, write_biography
-from llm import call_llm
+from llm import call_llm, JUDGE_MODEL
 from pathlib import Path
 
-JUDGE_MODEL = "gpt-6.1-terra"
+
 JUDGE_PROMPT="""
 Assess whether the given sentence is supported by the facts.
 Gentle wording is fine, but new details are not.
