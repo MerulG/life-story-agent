@@ -88,3 +88,29 @@ def test_take_turn_logs_finish_and_unknown_tool_without_family_words(monkeypatch
     assert "[TOOL] finish_interview: finished" in output
     assert "nurse" not in output.lower()
     assert "eleanor" not in output.lower()
+
+def test_take_turn_only_offers_tools_after_the_opening_turn(monkeypatch):
+    offered = []
+    def fake_call_llm(messages, tools=None):
+        offered.append(tools)
+        return fake_response(content="What was their name?")
+    monkeypatch.setattr(interview.llm, "call_llm", fake_call_llm)
+    state = InterviewState()
+    take_turn(state)
+    take_turn(state, "Her name was Eleanor.")
+    assert offered == [None, interview.tools.TOOLS]
+
+@pytest.mark.parametrize("blank", ["", "  \n", None])
+def test_take_turn_asks_again_when_reply_is_blank(monkeypatch, blank):
+    calls = fake_llm(monkeypatch, [fake_response(content=blank), fake_response(content="What was their name?")])
+    state = InterviewState()
+    assert take_turn(state) == "What was their name?"
+    assert len(calls) == 2
+    replies = [message["content"] for message in state.messages if message["role"] == "assistant"]
+    assert replies == ["What was their name?"]
+
+def test_take_turn_raises_when_every_reply_is_blank(monkeypatch):
+    calls = fake_llm(monkeypatch, [fake_response(content="")])
+    with pytest.raises(RuntimeError):
+        take_turn(InterviewState())
+    assert len(calls) == 10

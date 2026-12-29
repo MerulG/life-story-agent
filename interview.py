@@ -64,7 +64,10 @@ def handle_tool_call(message, state):
     return responses
 
 def take_turn(state, answer=None):
+    available_tools = tools.TOOLS
     if len(state.messages) == 0:
+        # there is nothing to save or finish until the user has answered
+        available_tools = None
         state.messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": "please start the interview, greet the user and briefly explain how the "
@@ -77,8 +80,12 @@ def take_turn(state, answer=None):
     step=0
     while step<10:
         step+=1
-        response = llm.call_llm(state.messages,tools=tools.TOOLS)
+        response = llm.call_llm(state.messages,tools=available_tools)
         llm_response_message = response.choices[0].message
+        if not llm_response_message.tool_calls and (llm_response_message.content or "").strip() == "":
+            # never return a blank question, leave it out of the conversation and ask the model again
+            print("[LOG] blank reply, trying again")
+            continue
         state.messages.append(llm_response_message.model_dump(exclude_none=True))
         if not llm_response_message.tool_calls:
             return llm_response_message.content
