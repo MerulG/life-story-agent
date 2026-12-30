@@ -101,6 +101,17 @@ Send the facts to `/biography` and `/check` in the same order, because the draft
 - **422:** something is wrong with the request, such as a blank answer
 - **502:** the request was fine but the AI model failed, so try again
 
+## Deploy to Vercel
+
+Vercel runs the API without Docker. `[tool.vercel]` in `pyproject.toml` tells it that the app is in `api.py`.
+
+1. On Vercel, choose **Add New > Project** and import this repo.
+2. Add two environment variables: `OPENAI_API_KEY` and `LIFE_STORY_AGENT_TOKEN`. Use a new token, not the one from your own `.env`.
+3. Click **Deploy**.
+4. Open `/health` on your project's production address. You should see `{"status": "ok"}`.
+
+If you change a variable later, redeploy for it to take effect.
+
 ## Use a local model
 
 Install [Ollama](https://ollama.com), run `ollama pull llama3.2`, and set `LLM_PROVIDER=ollama` in `.env`. This works when you run the project directly, but not inside Docker. The results below are for the OpenAI models.
