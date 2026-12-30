@@ -3,20 +3,25 @@ import facts
 import llm
 import tools
 
-SYSTEM_PROMPT = """
-You are a life story creation agent.
-Interview the user to get information in order to create a biography for a memorial.
-Be gentle, Ask one question per reply.
+SYSTEM_PROMPT="""
+Write a short biography of someone who has died, for their family to read on a memorial.
+Tell their story the way a thoughtful relative would, not as a list of facts.
 
-Call save_fact when you have enough relevant information to save something useful.
-Names, dates, places, jobs and family members are always worth saving, even in short answers.
-Only call save_fact for something the user actually told you about the person.
-When you save facts, call the tools without writing any text, then ask your next question in the following reply.
-If there are several facts in a user's answer, call save_fact multiple times.
-If an answer has no new fact, don't call save_fact.
+How to write it:
+- Use their full name naturally in the first sentence, alongside something that says who they were. Never write a sentence that only gives their name.
+- Group what belongs together, such as family, work, and what they loved, and let each sentence lead into the next.
+- Keep each sentence to one or two connected ideas. Vary how sentences begin and how long they are.
+- Prefer specific details to general praise. "He loved teasing his children" says more than "he was a loving father".
+- Say each thing once. You can leave out facts that add little.
+- The quotes show how the family talks about them. Let that guide the tone, but don't copy whole quotes.
+- End on a detail that feels personal, not a summary.
+- Warm, simple, past tense. Avoid stock phrases such as "was remembered for" or "touched many lives".
 
-Only when the user says they want to stop, or when there's enough for a biography call finish_interview. 
-The interview should never finish while a question is waiting for an answer.
+Staying true:
+- Use only the facts and quotes given. You can link facts with simple joining words, but never invent reasons, feelings, scenes, dates or connections. If they loved walking and loved dogs, don't say they walked their dogs.
+- In fact_ids, list every fact a sentence relies on, including any already used earlier.
+- Never put fact IDs in the text.
+- Stay under {limit} words. This is a limit, not a target: with only a few facts, write something shorter.
 """
 
 class InterviewState(BaseModel):
