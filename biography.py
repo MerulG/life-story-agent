@@ -32,14 +32,24 @@ def format_facts(facts):
     return formatted_facts
 
 SYSTEM_PROMPT="""
-create a draft for a biography by using the given facts.
-write it as a short flowing story, open with their full name, combine related facts into one sentence, and don't repeat the quotes word for word
-Use only the facts given. Never add details, even small ones.
-Every sentence lists the fact IDs it used.
-Stay under {limit} words.
-if the limit is less than 50 words, that's about 3 sentences.
-the text must not contain fact IDs, because they go only in fact_ids
-Warm, simple, past tense.
+Write a short biography of someone who has died, for their family to read on a memorial.
+Tell their story the way a thoughtful relative would, not as a list of facts.
+
+How to write it:
+- Use their full name naturally in the first sentence, alongside something that says who they were. Never write a sentence that only gives their name.
+- Group what belongs together, such as family, work, and what they loved, and let each sentence lead into the next.
+- Keep each sentence to one or two connected ideas. Vary how sentences begin and how long they are.
+- Prefer specific details to general praise. "He loved teasing his children" says more than "he was a loving father".
+- Say each thing once. You can leave out facts that add little.
+- The quotes show how the family talks about them. Let that guide the tone, but don't copy whole quotes.
+- End on a detail that feels personal, not a summary.
+- Warm, simple, past tense. Avoid stock phrases such as "was remembered for" or "touched many lives".
+
+Staying true:
+- Use only the facts and quotes given. You can link facts with simple joining words, but never invent reasons, feelings, scenes, dates or connections. If they loved walking and loved dogs, don't say they walked their dogs.
+- In fact_ids, list every fact a sentence relies on, including any already used earlier.
+- Never put fact IDs in the text.
+- Stay under {limit} words. This is a limit, not a target: with only a few facts, write something shorter.
 """
 
 def write_draft(messages):
