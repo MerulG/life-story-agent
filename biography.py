@@ -49,7 +49,7 @@ Staying true:
 - Use only the facts and quotes given. You can link facts with simple joining words, but never invent reasons, feelings, scenes, dates or connections. If they loved walking and loved dogs, don't say they walked their dogs.
 - In fact_ids, list every fact a sentence relies on, including any already used earlier.
 - Never put fact IDs in the text.
-- Stay under {limit} words. This is a limit, not a target: with only a few facts, write something shorter.
+- Stay under {limit} words. This is a limit, not a target: with only a few facts, write something shorter. If the limit is under 50, write 2 or 3 short sentences.
 """
 
 def write_draft(messages):
